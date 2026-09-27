@@ -15,6 +15,7 @@ import {
   BarChart3,
   Users
 } from "lucide-react";
+import YouniqueCollaboration from "./YouniqueCollaboration";
 
 const stats = [
   { label: "Clients Served", value: 100, suffix: "+", icon: TrendingUp, color: "text-accent-cyan", bg: "bg-accent-cyan/10", featured: true },
@@ -484,6 +485,11 @@ export default function About() {
             ))}
           </div>
         </motion.div>
+
+        {/* ------------------------------------------------------------- */}
+        {/* STRATEGIC COLLABORATION: YOUNIQUE */}
+        {/* ------------------------------------------------------------- */}
+        <YouniqueCollaboration />
       </div>
     </section>
   );
