@@ -34,7 +34,7 @@ export default function WebsitePlanModal({ isOpen, onClose, selectedPlan: initia
     email: "",
     businessName: "",
     businessType: "",
-    selectedPlan: initialPlan || "Starter",
+    selectedPlan: initialPlan || "Monthly Plan",
     message: "",
     sellerId: ""
   });
@@ -43,7 +43,7 @@ export default function WebsitePlanModal({ isOpen, onClose, selectedPlan: initia
     if (isOpen) {
       setError("");
       setSuccess(false);
-      setForm(prev => ({ ...prev, selectedPlan: initialPlan || "Starter", sellerId: "" }));
+      setForm(prev => ({ ...prev, selectedPlan: initialPlan || "Monthly Plan", sellerId: "" }));
     }
   }, [isOpen, initialPlan]);
 
@@ -248,9 +248,9 @@ export default function WebsitePlanModal({ isOpen, onClose, selectedPlan: initia
                         className="w-full bg-white/[0.03] border border-border rounded-xl py-4 pl-12 pr-4 text-foreground outline-none focus:border-accent-cyan focus:bg-white/[0.05] transition-all appearance-none"
                         required
                       >
-                        <option value="Starter">Starter Plan - ₹2,499/mo</option>
-                        <option value="Growth">Growth Plan - ₹3,999/mo</option>
-                        <option value="Scale">Scale Plan - ₹7,499/mo</option>
+                        <option value="Custom">Custom Plan (No fixed price — tailored quote)</option>
+                        <option value="Monthly Plan">Monthly Plan (₹2,000 setup + ₹500/mo for 11 months)</option>
+                        <option value="One-Time Plan">One-Time Plan (₹4,000 — Pre-built website)</option>
                       </select>
                     </div>
 

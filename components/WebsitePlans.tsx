@@ -21,182 +21,171 @@ import WebsitePlanModal from "./WebsitePlanModal";
 
 const PRICING_PLANS = [
   {
-    id: "Starter",
-    name: "Starter",
-    price: "₹2,499",
-    period: "/month",
-    label: "Perfect for Local Businesses",
-    accent: "text-emerald-500",
-    bgAccent: "bg-emerald-500/10",
-    borderAccent: "border-emerald-500/30",
-    shadowAccent: "hover:shadow-[0_20px_40px_rgba(16,185,129,0.15)]",
-    features: [
-      "Up to 6 Premium Pages",
-      "Custom .com Domain",
-      "City-Level SEO",
-      "Mobile Responsive",
-      "SSL Certificate",
-      "Free Hosting",
-      "Admin Panel",
-      "WhatsApp Integrated Contact Form",
-      "1 Website Maintenance Every Month",
-      "Email Support",
-    ]
-  },
-  {
-    id: "Growth",
-    name: "Growth",
-    price: "₹3,999",
-    period: "/month",
-    label: "Designed for Growing Businesses",
-    isPopular: true,
+    id: "Custom",
+    name: "Custom",
+    price: "Custom",
+    period: "(Tailored scope)",
+    label: "Bespoke design & architecture built to your needs",
     accent: "text-[#334EAC]",
     bgAccent: "bg-[#334EAC]/10",
-    borderAccent: "border-[#334EAC]/50",
-    shadowAccent: "hover:shadow-[0_20px_50px_rgba(51,78,172,0.25)]",
+    borderAccent: "border-[#334EAC]/30",
+    shadowAccent: "hover:shadow-[0_20px_40px_rgba(51,78,172,0.15)]",
     features: [
-      "Everything in Starter",
-      "Up to 10 Premium Pages",
-      "State-Level SEO",
-      "Premium UI/UX",
-      "Smooth Premium Animations",
-      "Booking Forms",
-      "Email + WhatsApp Forms",
-      "Basic Ecommerce (Up to 50 Products)",
-      "Speed Optimization",
-      "Two Maintenance Sessions Per Month",
-      "Priority Support",
+      "No Fixed Price — Tailored to Your Project",
+      "100% Bespoke UI/UX Design from Scratch",
+      "Tailored Architecture & Unlimited Page Scope",
+      "Custom Features & Advanced Integrations",
+      "Custom Backend, CMS & Database Setup",
+      "Third-Party APIs & Payment Gateways",
+      "Performance & Enterprise-Grade SEO",
+      "Dedicated 1-on-1 Consultation",
+      "Direct Developer & Engineering Support",
+      "Complete Source Code Ownership",
     ]
   },
   {
-    id: "Scale",
-    name: "Scale",
-    price: "₹7,499",
-    period: "/month",
-    label: "Built for Brands Ready to Scale",
-    accent: "text-purple-500",
+    id: "Monthly",
+    name: "Monthly Plan",
+    price: "₹2,000",
+    period: "setup + ₹500/mo (11 mos)",
+    label: "₹2,000 setup fee & ₹500/month for next 11 months",
+    isPopular: true,
+    accent: "text-emerald-600",
+    bgAccent: "bg-emerald-500/10",
+    borderAccent: "border-emerald-500/50",
+    shadowAccent: "hover:shadow-[0_20px_50px_rgba(16,185,129,0.25)]",
+    features: [
+      "Low Upfront ₹2,000 Setup Fee",
+      "₹500/Month for the Next 11 Months",
+      "Custom Built Experience with Ongoing Support",
+      "Free Cloud Hosting & Domain Setup",
+      "Mobile Responsive & Lightning-Fast Loading",
+      "SSL Certificate & Security Monitoring",
+      "Continuous Monthly Maintenance & Updates",
+      "WhatsApp & Lead Contact Form Integration",
+      "On-Page SEO Optimization",
+      "Full Website Code Ownership After 12 Months",
+    ]
+  },
+  {
+    id: "OneTime",
+    name: "One-Time Plan",
+    price: "₹4,000",
+    period: "one-time fee",
+    label: "Pre-built website with minor changes (not custom)",
+    accent: "text-purple-600",
     bgAccent: "bg-purple-500/10",
     borderAccent: "border-purple-500/30",
     shadowAccent: "hover:shadow-[0_20px_40px_rgba(168,85,247,0.15)]",
     features: [
-      "Up to 15 Premium Pages",
-      "National SEO",
-      "AI Chatbot",
-      "Advanced Admin Dashboard",
-      "Ecommerce (Up to 300 Products)",
-      "Payment Gateway Integration",
-      "Blog / CMS",
-      "Weekly Website Maintenance",
-      "Monthly SEO Reports",
-      "Priority Technical Support",
-      "Dedicated Account Manager",
+      "Fixed ₹4,000 One-Time Fee (No Monthly Costs)",
+      "High-Converting Pre-Built Website Template",
+      "Minor Customizations (Logo, Colors, Content)",
+      "Not Custom Coded from Scratch",
+      "Fast Delivery (Launch Ready in 3–5 Days)",
+      "100% Mobile & Tablet Responsive",
+      "Interactive WhatsApp & Contact Forms",
+      "Clean Code & Core SEO Setup",
+      "Zero Recurring Commitments",
+      "Ready-to-Use Online Presence",
     ]
   }
 ];
 
 const COMPARISON_FEATURES = [
-  { name: "Pages", starter: "Up to 6", growth: "Up to 10", scale: "Up to 15" },
-  { name: "SEO", starter: "City-Level", growth: "State-Level", scale: "National" },
-  { name: "Hosting", starter: true, growth: true, scale: true },
-  { name: "SSL", starter: true, growth: true, scale: true },
-  { name: "Maintenance", starter: "1 / month", growth: "2 / month", scale: "Weekly" },
-  { name: "Admin Panel", starter: true, growth: true, scale: "Advanced" },
-  { name: "Animations", starter: false, growth: "Premium", scale: "Premium" },
-  { name: "Ecommerce", starter: false, growth: "50 Products", scale: "300 Products" },
-  { name: "AI Chatbot", starter: false, growth: false, scale: true },
-  { name: "Payment Gateway", starter: false, growth: "Basic", scale: "Advanced" },
-  { name: "Monthly Reports", starter: false, growth: false, scale: "SEO & Traffic" },
-  { name: "Support", starter: "Email", growth: "Priority", scale: "Dedicated Manager" },
+  { name: "Website Structure", custom: "100% Bespoke", monthly: "Custom Built", oneTime: "Pre-Built Template" },
+  { name: "Pricing Structure", custom: "Custom Quote", monthly: "₹2,000 + ₹500/mo", oneTime: "₹4,000 One-Time" },
+  { name: "Customization Level", custom: "Unlimited Custom", monthly: "High Customization", oneTime: "Minor Changes (Logo, Text, Colors)" },
+  { name: "Custom Code from Scratch", custom: true, monthly: true, oneTime: false },
+  { name: "Mobile Responsive", custom: true, monthly: true, oneTime: true },
+  { name: "SSL & Security", custom: true, monthly: true, oneTime: true },
+  { name: "Domain & Hosting", custom: "Included / Custom", monthly: "Included (12 mos)", oneTime: "Setup Support" },
+  { name: "Monthly Maintenance", custom: "Tailored Scope", monthly: "Included Monthly", oneTime: "Not Included" },
+  { name: "Delivery Time", custom: "2–4 Weeks", monthly: "7–14 Days", oneTime: "3–5 Days" },
+  { name: "Full Ownership", custom: "Immediate", monthly: "After 12 Months", oneTime: "Immediate" },
+  { name: "Ongoing Support", custom: "Dedicated Manager", monthly: "11 Months Included", oneTime: "Launch Handover" },
 ];
 
 const WHY_CHOOSE_US = [
   {
     icon: CreditCard,
-    title: "No Large Upfront Investment",
-    description: "Launch your business without paying lakhs upfront."
+    title: "Flexible Pricing Models",
+    description: "Choose between custom quote, an affordable monthly plan, or a pre-built one-time fee."
   },
   {
     icon: Rocket,
-    title: "Always Updated",
-    description: "We continuously improve your website."
+    title: "Fast Turnaround",
+    description: "Launch pre-built websites in 3–5 days, or custom websites in 1–3 weeks."
   },
   {
     icon: Globe,
-    title: "Hosting Included",
-    description: "No hidden hosting costs."
+    title: "Hosting & Setup",
+    description: "Reliable cloud infrastructure and domain configuration handled for you."
   },
   {
     icon: ShieldCheck,
-    title: "Security Included",
-    description: "SSL, backups, monitoring and protection."
+    title: "Security & SSL Included",
+    description: "SSL certificate, uptime monitoring, and robust security protocols."
   },
   {
     icon: BarChart,
-    title: "SEO Included",
-    description: "Better Google visibility every month."
+    title: "SEO-Ready Architecture",
+    description: "Clean code structure optimized for Google rankings from day one."
   },
   {
     icon: Headset,
     title: "Dedicated Support",
-    description: "We manage everything while you focus on your business."
+    description: "Direct technical support and guidance throughout your project."
   }
 ];
 
 const WEBSITE_TIMELINE = [
-  "Consultation",
-  "Design",
-  "Development",
-  "Review",
-  "Launch",
-  "Monthly Maintenance"
+  "Consultation & Scope",
+  "Design & Selection",
+  "Development / Setup",
+  "Review & Minor Revisions",
+  "Domain & Go-Live",
+  "Ongoing Support & Care"
 ];
 
 const MAINTENANCE_TIMELINE = [
-  "Website Check",
-  "Security Update",
-  "Performance Optimization",
-  "Content Changes",
-  "Backup",
-  "SEO Improvements",
-  "Report Delivered"
+  "Website Health Check",
+  "Security & Plugin Updates",
+  "Speed Optimization",
+  "Content & Text Updates",
+  "Automated Backups",
+  "SEO Monitoring",
+  "Monthly Status Report"
 ];
 
 const FAQS = [
   {
-    question: "Do I own the website?",
-    answer: "Yes! After 12 months of continuous subscription, you gain full ownership of the website code and design. You can choose to continue the subscription for hosting and maintenance, or migrate it elsewhere."
+    question: "How does the Monthly Plan work?",
+    answer: "You pay an initial ₹2,000 setup fee to begin design and launch, followed by ₹500 per month for the next 11 months. This plan includes cloud hosting, security monitoring, and regular monthly maintenance."
   },
   {
-    question: "What happens if I cancel?",
-    answer: "You can cancel anytime. If you cancel before 12 months, the website will be taken offline as it is a SaaS model. If you cancel after 12 months, we will package the website files and hand them over to you."
+    question: "What is included in the One-Time Plan (₹4,000)?",
+    answer: "The One-Time Plan gives you a pre-built website customized with minor changes (your logo, company colors, business content, images, and contact details). It is not custom coded from scratch, making it ideal for businesses wanting an immediate, professional presence with zero monthly fees."
   },
   {
-    question: "Can I upgrade anytime?",
-    answer: "Absolutely. You can upgrade from Starter to Growth, or Growth to Scale at any point in your billing cycle. We will pro-rate the difference."
+    question: "When should I choose the Custom Plan?",
+    answer: "The Custom Plan is ideal when you need a 100% bespoke design created from scratch, complex backend features, tailored third-party integrations, or unique design requirements that pre-built templates cannot cover."
   },
   {
-    question: "Can I add more pages?",
-    answer: "Yes, you can request additional pages. Depending on your plan, it might be included in your monthly maintenance updates, or there may be a small one-time fee per extra page."
-  },
-  {
-    question: "Do you provide hosting?",
-    answer: "Yes, premium cloud hosting is included in all our monthly plans. You don't have to worry about server costs, uptime, or bandwidth."
+    question: "Do I own the website on the Monthly Plan?",
+    answer: "Yes! After 12 months (the ₹2,000 setup fee and 11 monthly payments of ₹500), you receive full ownership of the website files and design."
   },
   {
     question: "How fast do you deliver?",
-    answer: "Typically, a Starter website takes 7-10 days to launch. Growth and Scale websites take 14-21 days, depending on the complexity of the e-commerce setup and content readiness."
+    answer: "Pre-built websites on the One-Time Plan launch within 3–5 days. Monthly Plan websites typically launch in 7–14 days. Custom projects take 2–4 weeks depending on scope."
   },
-  {
-    question: "Can I migrate my existing website?",
-    answer: "Yes, we can rebuild your existing website on our premium tech stack and redirect your old URLs so you don't lose any existing SEO value."
-  }
 ];
 
 export default function WebsitePlans() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState("Starter");
+  const [selectedPlan, setSelectedPlan] = useState("Monthly Plan");
   
-  const handleOpenModal = (plan = "Starter") => {
+  const handleOpenModal = (plan = "Monthly Plan") => {
     setSelectedPlan(plan);
     setIsModalOpen(true);
   };
@@ -248,7 +237,7 @@ export default function WebsitePlans() {
             transition={{ delay: 0.2 }}
             className="text-lg md:text-xl text-[#081F5C]/70 max-w-2xl mb-10 leading-relaxed"
           >
-            Professional websites with hosting, maintenance, SEO, security, and continuous improvements—all under one affordable monthly subscription.
+            Choose the right plan for your business: a bespoke custom build, an affordable monthly subscription with ongoing care, or an instant-launch pre-built website.
           </motion.p>
 
           <motion.div 
@@ -292,9 +281,11 @@ export default function WebsitePlans() {
               
               <div className="mb-8">
                 <h3 className={`text-2xl font-bold mb-2 ${plan.accent}`}>{plan.name}</h3>
-                <div className="flex items-end gap-1 mb-3">
+                <div className="flex items-baseline gap-2 mb-3">
                   <span className="text-4xl md:text-5xl font-black text-[#081F5C] tracking-tight">{plan.price}</span>
-                  <span className="text-[#081F5C]/50 font-medium mb-1.5">{plan.period}</span>
+                  {plan.id !== "Custom" && (
+                    <span className="text-[#081F5C]/60 text-xs sm:text-sm font-semibold">{plan.period}</span>
+                  )}
                 </div>
                 <p className="text-sm font-semibold text-[#081F5C]/60">{plan.label}</p>
               </div>
@@ -303,7 +294,7 @@ export default function WebsitePlans() {
                 {plan.features.map((feature, fIdx) => (
                   <div key={fIdx} className="flex items-start gap-3">
                     <CheckCircle2 className={`w-5 h-5 shrink-0 mt-0.5 ${plan.accent}`} />
-                    <span className={`text-sm md:text-base font-medium ${feature.includes('Everything in') ? 'text-[#081F5C] font-bold' : 'text-[#081F5C]/80'}`}>
+                    <span className={`text-sm md:text-base font-medium ${feature.includes('Pre-Built') || feature.includes('Low Upfront') || feature.includes('No Fixed Price') ? 'text-[#081F5C] font-bold' : 'text-[#081F5C]/80'}`}>
                       {feature}
                     </span>
                   </div>
@@ -314,7 +305,7 @@ export default function WebsitePlans() {
                 onClick={() => handleOpenModal(plan.name)}
                 className={`w-full py-4 rounded-full font-bold text-base transition-all duration-300 ${plan.isPopular ? 'bg-[#334EAC] text-white shadow-[0_10px_20px_rgba(51,78,172,0.3)] hover:bg-[#081F5C]' : 'bg-white border-2 border-[#081F5C]/10 text-[#081F5C] hover:border-[#334EAC] hover:text-[#334EAC]'}`}
               >
-                {plan.name === 'Starter' ? 'Start Now' : plan.name === 'Growth' ? 'Choose Growth' : 'Scale My Business'}
+                {plan.id === 'Custom' ? 'Request Custom Quote' : plan.id === 'Monthly' ? 'Choose Monthly Plan' : 'Get Pre-Built Website'}
               </button>
             </motion.div>
           ))}
@@ -332,9 +323,9 @@ export default function WebsitePlans() {
               {/* Table Header */}
               <div className="grid grid-cols-4 bg-[#081F5C] text-white p-6 border-b border-[#081F5C]/10">
                 <div className="font-bold text-lg">Features</div>
-                <div className="font-bold text-lg text-center text-emerald-400">Starter</div>
-                <div className="font-bold text-lg text-center text-blue-400">Growth</div>
-                <div className="font-bold text-lg text-center text-purple-400">Scale</div>
+                <div className="font-bold text-lg text-center text-blue-400">Custom</div>
+                <div className="font-bold text-lg text-center text-emerald-400">Monthly Plan</div>
+                <div className="font-bold text-lg text-center text-purple-400">One-Time Plan</div>
               </div>
               
               {/* Table Body */}
@@ -349,8 +340,8 @@ export default function WebsitePlans() {
                     className="grid grid-cols-4 p-6 hover:bg-white/80 transition-colors items-center"
                   >
                     <div className="font-semibold text-[#081F5C]">{feature.name}</div>
-                    {[feature.starter, feature.growth, feature.scale].map((val, vIdx) => (
-                      <div key={vIdx} className="text-center flex justify-center text-[#081F5C]/80 font-medium">
+                    {[feature.custom, feature.monthly, feature.oneTime].map((val, vIdx) => (
+                      <div key={vIdx} className="text-center flex justify-center text-[#081F5C]/80 font-medium text-sm">
                         {typeof val === 'boolean' ? (
                           val ? <CheckCircle2 className="w-5 h-5 text-emerald-500" /> : <span className="text-[#081F5C]/30">-</span>
                         ) : (
@@ -493,16 +484,16 @@ export default function WebsitePlans() {
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <button 
-                onClick={() => handleOpenModal("Growth")}
+                onClick={() => handleOpenModal("Monthly Plan")}
                 className="inline-flex items-center justify-center rounded-full bg-white px-8 py-4 text-base font-bold text-[#081F5C] shadow-lg transition-all hover:scale-105 hover:bg-gray-50"
               >
-                Book Free Consultation
+                Choose Monthly Plan
               </button>
               <button 
-                onClick={() => handleOpenModal("Starter")}
+                onClick={() => handleOpenModal("Custom")}
                 className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-8 py-4 text-base font-bold text-white backdrop-blur-sm transition-all hover:bg-white/20 hover:border-white/50"
               >
-                Get Started Today
+                Discuss Custom Project
               </button>
             </div>
           </div>
