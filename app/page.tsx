@@ -13,11 +13,6 @@ const WebsitePlans = dynamic(() => import("@/components/WebsitePlans"), { ssr: f
 const TestimonialsSection = dynamic(() => import("@/components/TestimonialsSection"), { ssr: false });
 
 
-const GrowWithVirtualValley = dynamic(
-  () => import("@/components/GrowWithVirtualValley"),
-  { ssr: false },
-);
-
 export default function Home() {
   return (
     <main id="top" className="bg-background text-foreground">
@@ -28,8 +23,6 @@ export default function Home() {
       <Services />
       <WebsitePlans />
       <TestimonialsSection />
-
-      <GrowWithVirtualValley />
 
       <Contact />
       <Footer />

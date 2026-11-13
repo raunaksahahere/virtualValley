@@ -12,8 +12,7 @@ const SERVICES = [
   "Online Presence",
   "AI Automation",
   "App Development",
-  "Digital Branding",
-  "Ads Management"
+  "Digital Branding"
 ];
 
 export default function TestimonialsSection() {
@@ -202,7 +201,7 @@ export default function TestimonialsSection() {
             </div>
             <div className="flex flex-col items-center">
               <div className="font-display text-3xl font-black text-heading md:text-4xl">
-                <CountUp end={6} duration={2.5} enableScrollSpy scrollSpyOnce />
+                <CountUp end={5} duration={2.5} enableScrollSpy scrollSpyOnce />
               </div>
               <p className="mt-1 text-xs font-semibold uppercase tracking-widest text-heading/70">Services</p>
             </div>

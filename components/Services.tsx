@@ -6,7 +6,7 @@ import {
   ArrowRight, Globe2, Search, MapPin, Sparkles, MessageCircle, 
   BarChart3, TrendingUp, MonitorSmartphone, Smartphone, Layout, 
   User, Crown, Activity, Layers, Crosshair, Star, CheckCircle2, 
-  Navigation, Zap, Phone, Database, Cloud, Store, UtensilsCrossed, Target, Calendar, Download
+  Navigation, Zap, Phone, Database, Cloud, Store, UtensilsCrossed, Calendar, Download
 } from "lucide-react";
 import BookingModal from "./BookingModal";
 
@@ -226,52 +226,6 @@ const PresenceIllustration = () => (
   </div>
 );
 
-const AdsIllustration = () => (
-  <div className="relative w-full h-56 rounded-xl border border-[#D8D2BC] bg-[#081F5C] overflow-hidden flex items-end p-6 justify-center">
-    {/* Grid Background */}
-    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)]" style={{ backgroundSize: '20px 20px' }} />
-    
-    <div className="relative w-full h-full flex flex-col justify-end">
-       <div className="flex justify-between items-center mb-auto pt-2">
-          <div className="flex items-center gap-2 text-white/80">
-            <Target size={16} className="text-accent-cyan" />
-            <span className="text-[7.2px] uppercase tracking-widest font-bold">Live ROI</span>
-          </div>
-          <motion.div 
-            className="rounded border border-accent-cyan/30 bg-accent-cyan/20 px-2 py-1 text-[7.2px] font-bold text-accent-cyan"
-            animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 2, repeat: Infinity }}
-          >
-            +482%
-          </motion.div>
-       </div>
-       
-       <div className="flex items-end gap-2 h-32 w-full mt-4">
-          {[30, 45, 40, 60, 55, 80, 75, 100].map((h, i) => (
-             <div key={i} className="flex-1 bg-gradient-to-t from-[#334EAC]/30 to-[#334EAC] rounded-t-sm relative flex flex-col justify-end">
-                <motion.div 
-                  className="w-full bg-emerald-500 rounded-t-sm opacity-50"
-                  animate={{ height: ["0%", `${h}%`, "0%"] }}
-                  transition={{ duration: 6, repeat: Infinity, delay: i * 0.1, ease: "easeInOut" }}
-                />
-             </div>
-          ))}
-       </div>
-       
-       {/* Climbing Line Chart */}
-       <svg className="absolute bottom-0 left-0 w-full h-32 overflow-visible drop-shadow-[0_0_10px_rgba(8, 31, 92,0.8)]" preserveAspectRatio="none" viewBox="0 0 100 100">
-          <motion.path 
-            d="M 0 80 Q 20 70 30 60 T 60 40 T 100 20" 
-            fill="none" stroke="#081F5C" strokeWidth="3"
-            animate={{ pathLength: [0, 1, 0], opacity: [0, 1, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          />
-       </svg>
-    </div>
-  </div>
-);
-
-
-
 const AppIllustration = () => (
   <div className="relative w-full h-56 rounded-xl border border-[#D8D2BC] bg-[#F4F5F7] overflow-hidden flex items-center justify-center perspective-[864px]">
      <div className="absolute inset-0 opacity-[0.05] bg-[radial-gradient(circle_at_center,#081F5C_1px,transparent_1px)]" style={{ backgroundSize: '20px 20px' }} />
@@ -338,7 +292,7 @@ const SERVICES = [
     perfectFor: ["New Brands", "Rebranding", "Agencies", "Creators"],
     whatYouGet: ["Logo Design", "Brand Identity", "Color Palette", "Typography", "Brand Guidelines"],
     businessImpact: "⭐ Build instant trust",
-    gridClass: "lg:col-span-1 lg:row-span-1 md:col-span-1"
+    gridClass: "lg:col-span-2 lg:row-span-1 md:col-span-1"
   },
   {
     title: "Online Presence",
@@ -348,15 +302,6 @@ const SERVICES = [
     whatYouGet: ["Google Business", "Map Listings", "Local SEO", "Review Management", "Directory Listings"],
     businessImpact: "📈 Generate more qualified leads",
     gridClass: "lg:col-span-2 lg:row-span-1 md:col-span-1"
-  },
-  {
-    title: "Ads Management",
-    valueProp: "Turn advertising into predictable business growth.",
-    illustration: AdsIllustration,
-    perfectFor: ["E-commerce", "B2B Tech", "Real Estate", "Service Providers"],
-    whatYouGet: ["Meta Ads", "Google Ads", "Retargeting", "Lead Tracking", "ROI Reports"],
-    businessImpact: "💰 Improve conversion rates",
-    gridClass: "lg:col-span-1 lg:row-span-1 md:col-span-1"
   },
   {
     title: "App Development",

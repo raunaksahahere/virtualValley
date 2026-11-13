@@ -214,10 +214,6 @@ select:focus-visible,
   box-shadow: 0 0 28px rgb(var(--accent-cyan) / 0.18);
 }
 
-.seller-partner-text-glow {
-  color: rgb(var(--accent-cyan));
-}
-
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;

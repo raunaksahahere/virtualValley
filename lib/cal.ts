@@ -8,7 +8,6 @@ const eventTypeEnvByService = {
   "AI Automation": "CAL_EVENT_TYPE_ID_AI_AUTOMATION",
   "App Development": "CAL_EVENT_TYPE_ID_APP_DEVELOPMENT",
   "Digital Branding": "CAL_EVENT_TYPE_ID_DIGITAL_BRANDING",
-  "Ads Management": "CAL_EVENT_TYPE_ID_ADS_MANAGEMENT",
 } as const;
 
 export type CalService = keyof typeof eventTypeEnvByService;

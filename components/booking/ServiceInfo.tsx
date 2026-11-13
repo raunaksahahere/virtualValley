@@ -5,7 +5,6 @@ import {
   Check,
   Clock3,
   Globe2,
-  Megaphone,
   MonitorSmartphone,
   Sparkles,
   Smartphone,
@@ -16,8 +15,7 @@ export type VirtualValleyService =
   | "Online Presence"
   | "AI Automation"
   | "App Development"
-  | "Digital Branding"
-  | "Ads Management";
+  | "Digital Branding";
 
 export type ServiceDetails = {
   title: VirtualValleyService;
@@ -68,14 +66,6 @@ export const virtualValleyServices: Record<VirtualValleyService, ServiceDetails>
     icon: Brush,
     gradient: "from-rose-500 via-fuchsia-500 to-violet-500",
     includes: ["Brand direction", "Visual audit", "Identity recommendations"],
-  },
-  "Ads Management": {
-    title: "Ads Management",
-    description: "Build a sharper paid media plan designed to turn budget into measurable growth.",
-    duration: "45 min",
-    icon: Megaphone,
-    gradient: "from-orange-400 via-rose-500 to-fuchsia-500",
-    includes: ["Campaign review", "Audience opportunities", "Performance roadmap"],
   },
 };
 

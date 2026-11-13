@@ -14,7 +14,6 @@ const navItems = [
   { label: "Website Plans", href: "#website-plans", section: "website-plans" },
   { label: "Reviews", href: "#testimonials", section: "testimonials" },
   { label: "Contact", href: "#contact", section: "contact" },
-  { label: "Sales Intern", href: "/seller-partner", section: "seller-partner" },
 ];
 
 export default function Navbar() {
@@ -41,8 +40,6 @@ export default function Navbar() {
 
       if (current) {
         setActiveSection(current);
-      } else if (pathname === "/seller-partner") {
-        setActiveSection("seller-partner");
       }
     };
 
@@ -97,8 +94,6 @@ export default function Navbar() {
                     key={item.label}
                     href={item.href}
                     className={`group relative rounded-full px-3 xl:px-4 py-2 text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${
-                      item.label === "Sales Intern" ? "border border-accent-cyan/50 text-accent-cyan" : ""
-                    } ${
                       isActive ? "bg-white/20 text-white" : "text-white/70 hover:text-white"
                     }`}
                   >
@@ -114,8 +109,6 @@ export default function Navbar() {
                     key={item.label}
                     href={resolvedHref}
                     className={`group relative rounded-full px-3 xl:px-4 py-2 text-xs xl:text-sm font-medium transition-colors whitespace-nowrap ${
-                      item.label === "Sales Intern" ? "border border-accent-cyan/50 text-accent-cyan" : ""
-                    } ${
                       isActive ? "bg-white/20 text-white" : "text-white/70 hover:text-white"
                     }`}
                   >
@@ -176,9 +169,7 @@ export default function Navbar() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className={`rounded-2xl px-3 py-2 text-sm font-medium transition-colors hover:bg-white/10 hover:text-white ${
-                      item.label === "Sales Intern" ? "border border-accent-cyan/50 text-accent-cyan" : "text-white/70"
-                    }`}
+                    className="rounded-2xl px-3 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
                     onClick={() => setIsOpen(false)}
                   >
                     {item.label}
@@ -187,9 +178,7 @@ export default function Navbar() {
                   <a
                     key={item.label}
                     href={pathname !== "/" ? `/${item.href}` : item.href}
-                    className={`rounded-2xl px-3 py-2 text-sm font-medium transition-colors hover:bg-white/10 hover:text-white ${
-                      item.label === "Sales Intern" ? "border border-accent-cyan/50 text-accent-cyan" : "text-white/70"
-                    }`}
+                    className="rounded-2xl px-3 py-2 text-sm font-medium text-white/70 transition-colors hover:bg-white/10 hover:text-white"
                     onClick={() => setIsOpen(false)}
                   >
                     {item.label}

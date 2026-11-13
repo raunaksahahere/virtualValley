@@ -19,7 +19,6 @@ import {
   Bot,
   Smartphone,
   Palette,
-  Megaphone,
   ArrowRight,
   Download,
 } from "lucide-react";
@@ -61,13 +60,7 @@ const SERVICES = [
     icon: Palette,
     description: "Logo, identity, color palette, and visual design language.",
     duration: "30 mins"
-  },
-  {
-    title: "Ads Management",
-    icon: Megaphone,
-    description: "Google Ads, Meta Ads, and performance marketing campaigns.",
-    duration: "45 mins"
-  },
+  }
 ];
 
 // Generate days for custom calendar (next 30 days)
