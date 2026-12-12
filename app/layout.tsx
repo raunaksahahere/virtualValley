@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
 
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
@@ -7,15 +7,10 @@ import { FAQJsonLd, LocalBusinessJsonLd, WebsiteJsonLd } from "@/components/Json
 
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
+const hostGrotesk = Host_Grotesk({
+  // latin-ext carries the rupee sign used in pricing
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-host-grotesk",
   display: "swap",
 });
 
@@ -82,15 +77,13 @@ export const metadata: Metadata = {
   },
 };
 
-import { AnimatedBackground } from "@/components/ui/AnimatedBackground";
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+    <html lang="en" className={hostGrotesk.variable}>
       <head>
         <link rel="llms" href="/llms.txt" type="text/plain" />
         <LocalBusinessJsonLd />
@@ -109,7 +102,6 @@ export default function RootLayout({
           </noscript>
         ) : null}
         <GoogleAnalytics />
-        <AnimatedBackground />
         {children}
         <SpeedInsights />
       </body>

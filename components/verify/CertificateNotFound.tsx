@@ -1,8 +1,8 @@
 export function CertificateNotFound({ certId }: { certId: string }) {
   return (
-    <main className="dark-section min-h-screen bg-[radial-gradient(circle_at_top,_rgb(var(--accent-cyan)_/_0.18),_transparent_34%),linear-gradient(180deg,_rgb(var(--primary))_0%,_rgb(var(--primary))_100%)] px-4 py-10">
+    <main className="dark-section min-h-screen bg-background px-4 py-10">
       <div className="mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-md items-center">
-        <section className="w-full rounded-[20px] border border-border bg-surface px-7 py-8 text-center text-text shadow-[0_28px_80px_rgb(var(--primary)_/_0.3)]">
+        <section className="w-full rounded-[20px] border border-border bg-surface px-7 py-8 text-center text-text ">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100">
             <svg className="h-7 w-7 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
@@ -30,7 +30,7 @@ export function CertificateNotFound({ certId }: { certId: string }) {
             </p>
           </div>
 
-          <div className="mt-5 rounded-2xl bg-primary px-4 py-3 text-xs text-primary-foreground/80">
+          <div className="mt-5 rounded-2xl bg-surface-secondary px-4 py-3 text-xs text-foreground/80">
             Virtual Valley - Digital Solutions. Real Results.
           </div>
         </section>

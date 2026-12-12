@@ -179,7 +179,7 @@ export default function AdminMeetingsPage() {
                   <tr key={meeting.rowIndex} className="hover:bg-white/[0.02] transition-colors">
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-accent-cyan" />
+                        <Calendar className="w-4 h-4 text-accent" />
                         <span className="font-medium">{meeting.scheduleDate}</span>
                       </div>
                     </td>
@@ -200,7 +200,7 @@ export default function AdminMeetingsPage() {
                     <td className="px-6 py-4">
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border
                         ${meeting.status === 'Upcoming' ? 'bg-blue-500/10 border-blue-500/20 text-blue-400' : ''}
-                        ${meeting.status === 'Completed' ? 'bg-primary/10 border-green/20 text-accent-cyan' : ''}
+                        ${meeting.status === 'Completed' ? 'bg-primary/10 border-green/20 text-accent' : ''}
                         ${meeting.status === 'Cancelled' ? 'bg-red-500/10 border-red-500/20 text-red-400' : ''}
                         ${meeting.status === 'Rescheduled' ? 'bg-orange-500/10 border-orange-500/20 text-orange-400' : ''}
                       `}>

@@ -35,25 +35,25 @@ export function VerificationCard({ certificate }: { certificate: Certificate }) 
   ];
 
   return (
-    <main className="dark-section min-h-screen bg-[radial-gradient(circle_at_top,_rgb(var(--accent-cyan)_/_0.18),_transparent_34%),linear-gradient(180deg,_rgb(var(--primary))_0%,_rgb(var(--primary))_100%)] px-4 py-10">
+    <main className="dark-section min-h-screen bg-background px-4 py-10">
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent-cyan/40 bg-accent-cyan/15 px-4 py-2 text-primary-foreground">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/15 px-4 py-2 text-foreground">
           <span className="h-2 w-2 rounded-full bg-accent-green" />
           <span className="text-sm font-medium tracking-wide">Certificate Verified</span>
         </div>
 
-        <section className="w-full overflow-hidden rounded-[20px] border border-border bg-surface text-text shadow-[0_28px_80px_rgb(var(--primary)_/_0.3)]">
-          <header className="bg-primary px-6 py-6 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.4em] text-primary-foreground/70">
+        <section className="w-full overflow-hidden rounded-[20px] border border-border bg-surface text-text ">
+          <header className="bg-surface-secondary px-6 py-6 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.4em] text-foreground/70">
               Virtual Valley
             </p>
             <h1 className="mt-2 text-2xl font-semibold tracking-wide text-foreground sm:text-[21.6px]">
               Internship Certificate
             </h1>
-            <p className="mt-1 text-sm text-primary-foreground/70">Digital Solutions. Real Results.</p>
+            <p className="mt-1 text-sm text-foreground/70">Digital Solutions. Real Results.</p>
           </header>
 
-          <div className="h-1 bg-gradient-to-r from-accent-cyan via-surface-secondary to-accent-cyan" />
+          <div className="h-1 bg-gradient-to-r from-accent via-surface-secondary to-accent" />
 
           <div className="px-6 py-7 sm:px-8">
             <div className="text-center">
@@ -83,11 +83,11 @@ export function VerificationCard({ certificate }: { certificate: Certificate }) 
             <div className="my-6 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
             <div className="overflow-hidden rounded-2xl border border-border">
-              <div className="flex items-center justify-between bg-primary px-4 py-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.28em] text-primary-foreground">
+              <div className="flex items-center justify-between bg-surface-secondary px-4 py-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.28em] text-foreground">
                   Performance Criteria
                 </span>
-                <span className="text-xs font-semibold uppercase tracking-[0.28em] text-primary-foreground">
+                <span className="text-xs font-semibold uppercase tracking-[0.28em] text-foreground">
                   Score / 20
                 </span>
               </div>
@@ -108,11 +108,11 @@ export function VerificationCard({ certificate }: { certificate: Certificate }) 
                 </div>
               ))}
 
-              <div className="flex items-center justify-between bg-primary px-4 py-3">
-                <span className="text-xs font-semibold uppercase tracking-[0.28em] text-primary-foreground">
+              <div className="flex items-center justify-between bg-surface-secondary px-4 py-3">
+                <span className="text-xs font-semibold uppercase tracking-[0.28em] text-foreground">
                   Total Score
                 </span>
-                <span className="text-lg font-bold text-accent-cyan">
+                <span className="text-lg font-bold text-accent">
                   {certificate.total_score} / 100
                 </span>
               </div>
@@ -137,13 +137,13 @@ export function VerificationCard({ certificate }: { certificate: Certificate }) 
             </div>
           </div>
 
-          <footer className="flex flex-col gap-2 bg-primary px-6 py-4 text-center text-xs text-primary-foreground/70 sm:flex-row sm:items-center sm:justify-between sm:text-left">
+          <footer className="flex flex-col gap-2 bg-surface-secondary px-6 py-4 text-center text-xs text-foreground/70 sm:flex-row sm:items-center sm:justify-between sm:text-left">
             <span>thevirtualvalley.com</span>
             <span>contact@thevirtualvalley.com</span>
           </footer>
         </section>
 
-        <p className="mt-4 text-center text-xs text-primary-foreground/70">
+        <p className="mt-4 text-center text-xs text-foreground/70">
           This certificate was verified from Virtual Valley&apos;s official records.
         </p>
       </div>

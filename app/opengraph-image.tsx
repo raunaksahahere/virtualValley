@@ -9,7 +9,7 @@ export default function OGImage() {
     (
       <div
         style={{
-          background: "#FAF6EE",
+          background: "#F8F2E9",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -17,26 +17,26 @@ export default function OGImage() {
           alignItems: "center",
           justifyContent: "center",
           fontFamily: "sans-serif",
-          border: "2px solid #C9A84C",
+          border: "28px solid #1C1C1D",
         }}
       >
         <div
           style={{
             fontSize: 80,
-            fontWeight: 900,
-            color: "#FFFFFF",
+            fontWeight: 400,
+            color: "#0D0D0C",
             letterSpacing: "-2px",
           }}
         >
           VIRTUAL VALLEY
         </div>
-        <div style={{ fontSize: 32, color: "#C9A84C", marginTop: 16 }}>
+        <div style={{ fontSize: 32, color: "#B0460C", marginTop: 16 }}>
           Premium Digital Agency - India
         </div>
-        <div style={{ fontSize: 22, color: "#A3A3A3", marginTop: 12 }}>
+        <div style={{ fontSize: 22, color: "#44413D", marginTop: 12 }}>
           Website Development - Social Media Management - Digital Marketing
         </div>
-        <div style={{ fontSize: 18, color: "#525252", marginTop: 24 }}>
+        <div style={{ fontSize: 18, color: "#5C5955", marginTop: 24 }}>
           thevirtualvalley.com
         </div>
       </div>

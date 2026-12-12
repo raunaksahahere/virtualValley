@@ -72,46 +72,46 @@ export default async function BlogPostPage({ params }: PageProps) {
         ]}
       />
       <Navbar />
-      <article className="min-h-screen px-4 py-24 md:px-6">
+      <article className="min-h-screen px-4 pb-24 pt-36 md:px-6">
         <div className="mx-auto max-w-4xl">
-          <div className="text-sm text-gray-500">
+          <div className="text-base text-muted">
             <Link href="/" className="hover:text-foreground">
               Home
             </Link>{" "}
-            <span className="px-2 text-accent-cyan">/</span>
+            <span className="px-2 text-accent">/</span>
             <Link href="/blog" className="hover:text-foreground">
               Blog
             </Link>{" "}
-            <span className="px-2 text-accent-cyan">/</span>
+            <span className="px-2 text-accent">/</span>
             <span className="text-foreground">{post.title}</span>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-lime/30 px-3 py-1 text-xs uppercase tracking-[0.25em] text-accent-cyan">
+            <span className="rounded-full border border-border px-3 py-1 text-base text-accent">
               {post.category}
             </span>
-            <span className="text-sm text-gray-500">
+            <span className="text-base text-muted">
               {new Date(post.date).toLocaleDateString("en-IN", {
                 day: "numeric",
                 month: "long",
                 year: "numeric",
               })}
             </span>
-            <span className="text-sm text-gray-500">{post.readTime}</span>
+            <span className="text-base text-muted">{post.readTime}</span>
           </div>
 
-          <h1 className="mt-6 font-display text-4xl font-semibold md:text-6xl">
+          <h1 className="mt-6 font-display text-4xl font-normal tracking-tight md:text-6xl">
             {post.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-gray-300">{post.excerpt}</p>
+          <p className="mt-5 max-w-3xl text-lg leading-8 text-muted">{post.excerpt}</p>
 
           <div
-            className="mt-12 max-w-none space-y-6 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-semibold [&_h2]:text-foreground [&_p]:leading-8 [&_p]:text-gray-300"
+            className="mt-12 max-w-none space-y-6 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-3xl [&_h2]:font-normal tracking-tight [&_h2]:text-foreground [&_p]:leading-8 [&_p]:text-muted"
             dangerouslySetInnerHTML={{ __html: post.content }}
           />
 
           <section className="mt-20">
-            <h2 className="font-display text-3xl font-semibold">Related posts</h2>
+            <h2 className="font-display text-3xl font-normal tracking-tight">Related posts</h2>
             <div className="mt-8 grid gap-6 md:grid-cols-2">
               {relatedPosts.map((relatedPost) => (
                 <BlogCard key={relatedPost.slug} post={relatedPost} />
