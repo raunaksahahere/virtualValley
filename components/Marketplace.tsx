@@ -169,22 +169,22 @@ function MarketplaceCard({ item }: { item: MarketplaceItem }) {
   return (
     <div className="relative h-auto w-full lg:h-36">
       {/* Absolute positioned actual card to allow overlap on hover */}
-      <div className="group inset-x-0 top-0 z-10 flex flex-col overflow-hidden rounded-2xl border border-border bg-background/80 p-5 backdrop-blur-xl transition-all duration-300 hover:z-50 hover:scale-[1.02] hover:border-accent-cyan/40 hover:bg-background hover:shadow-[0_0_30px_rgb(var(--accent-cyan)_/_0.15)] lg:absolute">
+      <div className="group inset-x-0 top-0 z-10 flex flex-col overflow-hidden rounded-2xl border border-border bg-background/80 p-5 backdrop-blur-xl transition-all duration-300 hover:z-50 hover:scale-[1.02] hover:border-accent/40 hover:bg-background hover:shadow-[0_0_30px_rgb(var(--accent)_/_0.15)] lg:absolute">
         
         {/* Header - Always visible */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Icon size={14} className="text-accent-cyan" />
+            <Icon size={14} className="text-accent" />
             <p className="text-[7.2px] font-bold uppercase tracking-widest text-foreground/50">
               {getMarketplaceLabel(item.tags[0])}
             </p>
           </div>
-          <span className="rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-2.5 py-1 text-xs font-bold uppercase tracking-widest text-accent-cyan shadow-sm">
+          <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 text-xs font-bold uppercase tracking-widest text-accent shadow-sm">
             {item.price}
           </span>
         </div>
 
-        <h4 className="mt-4 font-display text-xl font-bold text-heading transition-colors group-hover:text-accent-cyan">
+        <h4 className="mt-4 font-display text-xl font-bold text-heading transition-colors group-hover:text-accent">
           {item.name}
         </h4>
 
@@ -196,7 +196,7 @@ function MarketplaceCard({ item }: { item: MarketplaceItem }) {
             </p>
             <Link
               href="/#contact"
-              className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-surface-secondary py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface hover:text-accent-cyan"
+              className="mt-5 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-surface-secondary py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-surface hover:text-accent"
             >
               View Details <ArrowRight size={14} />
             </Link>
@@ -212,21 +212,21 @@ function FeaturedCard({ item }: { item: MarketplaceItem }) {
   return (
     <Link
       href="/#contact"
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-accent-cyan/30 bg-background/60 p-6 shadow-[0_0_30px_rgb(var(--accent-cyan)_/_0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-accent-cyan/60 hover:shadow-[0_0_40px_rgb(var(--accent-cyan)_/_0.15)]"
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-accent/30 bg-background/60 p-6 shadow-[0_0_30px_rgb(var(--accent)_/_0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-accent/60 hover:shadow-[0_0_40px_rgb(var(--accent)_/_0.15)]"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(51, 78, 172,0.1),transparent_50%)]" />
       
       <div className="relative z-10 flex items-start justify-between">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#334EAC]/10 text-accent-cyan border border-border">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#334EAC]/10 text-accent border border-border">
           <Plus size={18} strokeWidth={3} />
         </div>
-        <span className="rounded-full bg-gradient-to-r from-[#334EAC]/20 to-[#334EAC]/5 px-3 py-1 text-[7.2px] font-bold uppercase tracking-widest text-accent-cyan border border-border">
+        <span className="rounded-full bg-gradient-to-r from-[#334EAC]/20 to-[#334EAC]/5 px-3 py-1 text-[7.2px] font-bold uppercase tracking-widest text-accent border border-border">
           {item.price}
         </span>
       </div>
       
       <div className="relative z-10 mt-6">
-        <h4 className="font-display text-xl font-bold text-heading transition-colors group-hover:text-accent-cyan">
+        <h4 className="font-display text-xl font-bold text-heading transition-colors group-hover:text-accent">
           {item.name}
         </h4>
         <p className="mt-2 text-sm text-foreground/50 line-clamp-2">
@@ -273,11 +273,11 @@ export default function Marketplace() {
         
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.35em] text-accent-cyan">
+          <p className="text-xs font-bold uppercase tracking-[0.35em] text-accent">
             ADDITIONAL SERVICES MARKETPLACE
           </p>
           <h2 className="mt-4 font-display text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-            Build Your Perfect <span className="text-accent-cyan-gradient">Growth Stack</span>
+            Build Your Perfect <span className="text-accent-gradient">Growth Stack</span>
           </h2>
           <p className="mt-6 text-base leading-relaxed text-foreground/60 md:text-lg">
             Choose add-on services to strengthen your digital presence, branding, customer acquisition, and business growth.
@@ -308,16 +308,16 @@ export default function Marketplace() {
                 onClick={() => setFilter(tag)}
                 className={`group relative flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
                   isActive
-                    ? "border-accent-cyan bg-primary/10 text-foreground shadow-[0_0_20px_rgba(51, 78, 172,0.2)]"
+                    ? "border-accent bg-primary/10 text-foreground shadow-[0_0_20px_rgba(51, 78, 172,0.2)]"
                     : "border-border bg-surface-secondary text-foreground/60 hover:border-border/30 hover:bg-surface-secondary hover:text-foreground"
                 }`}
               >
                 {isActive && (
                   <div className="absolute inset-0 rounded-full bg-primary/20 blur-md -z-10" />
                 )}
-                {Icon && <Icon size={14} className={isActive ? "text-accent-cyan" : "text-foreground/40 group-hover:text-foreground/60"} />}
+                {Icon && <Icon size={14} className={isActive ? "text-accent" : "text-foreground/40 group-hover:text-foreground/60"} />}
                 <span className="uppercase tracking-widest">{getMarketplaceLabel(tag)}</span>
-                <span className={`rounded-full px-1.5 py-0.5 text-xs ${isActive ? 'bg-primary/20 text-accent-cyan' : 'bg-surface-secondary text-foreground/40'}`}>
+                <span className={`rounded-full px-1.5 py-0.5 text-xs ${isActive ? 'bg-primary/20 text-accent' : 'bg-surface-secondary text-foreground/40'}`}>
                   {getCount(tag)}
                 </span>
               </button>

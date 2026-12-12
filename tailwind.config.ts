@@ -12,6 +12,8 @@ const config: Config = {
       lg: '737.28px',
       xl: '921.6px',
       '2xl': '1105.92px',
+      // wide enough for the overlay cards, and has a real pointer
+      hoverable: { raw: '(hover: hover) and (min-width: 553px)' },
     },
     extend: {
       colors: {
@@ -28,20 +30,19 @@ const config: Config = {
         },
         secondary: "rgb(var(--secondary) / <alpha-value>)",
         accent: {
-          cyan: "rgb(var(--accent-cyan) / <alpha-value>)",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
           green: "rgb(var(--accent-green) / <alpha-value>)",
+        },
+        shell: "rgb(var(--shell) / <alpha-value>)",
+        lime: {
+          DEFAULT: "rgb(var(--lime) / <alpha-value>)",
+          ink: "rgb(var(--lime-ink) / <alpha-value>)",
         },
         border: "rgb(var(--border) / <alpha-value>)",
       },
       fontFamily: {
-        body: ["var(--font-inter)", "sans-serif"],
-        display: ["var(--font-space-grotesk)", "sans-serif"],
-      },
-      boxShadow: {
-        "premium-card": "0 16px 40px rgb(8 31 92 / 0.1)",
-        "premium-card-hover": "0 20px 48px rgb(8 31 92 / 0.12), 0 0 0 3px rgb(51 78 172 / 0.1)",
-        "premium-float": "0 24px 56px rgb(8 31 92 / 0.12)",
-        "glow-cyan": "0 0 24px rgb(51 78 172 / 0.2)",
+        body: ["var(--font-host-grotesk)", "sans-serif"],
+        display: ["var(--font-host-grotesk)", "sans-serif"],
       },
       keyframes: {
         marquee: {

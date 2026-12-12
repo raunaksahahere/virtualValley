@@ -1,159 +1,107 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, BadgeCheck, Sparkles, Zap, ChevronLeft, ChevronRight, Play, CheckCircle2 } from "lucide-react";
-import { useState, useEffect, useRef, useCallback } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import HeroBackground from "./HeroBackground";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { useEffect, useState } from "react";
+import HeroSheets from "./HeroSheets";
+import ArrowLink from "./ui/ArrowLink";
+
+const line = {
+  hidden: { y: "105%" },
+  shown: { y: 0, transition: { duration: 0.9, ease: [0.22, 1, 0.36, 1] } },
+};
+
+function LayersIcon() {
+  return (
+    <svg viewBox="0 0 64 64" aria-hidden="true" className="-mr-[0.12em] inline-block h-[0.86em] w-[0.86em] align-[-0.12em]" fill="none" stroke="#0d0d0c" strokeWidth="1.6" strokeLinejoin="round">
+      <path d="M32 33 60 46 32 60 4 46Z" fill="#fbf9f6" />
+      <path d="M32 26 60 39 32 53 4 39Z" fill="#fbf9f6" />
+      <path d="M32 17 60 30 32 44 4 30Z" fill="#ff9444" />
+      <path d="M32 5 60 19 32 33 4 19Z" fill="#fbf9f6" />
+      <path d="m23 16 9 8 9-8" strokeLinecap="round" />
+    </svg>
+  );
+}
 
 export default function Hero() {
-  const [hasVideoError, setHasVideoError] = useState(false);
+  const reducedMotion = useReducedMotion();
+  const [moving, setMoving] = useState(true);
 
-  const titleContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const titleWordVariants = {
-    hidden: { opacity: 0, y: 35, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 80,
-        damping: 12,
-      },
-    },
-  };
+  useEffect(() => {
+    if (reducedMotion) setMoving(false);
+  }, [reducedMotion]);
 
   return (
-    <motion.section 
-      className="relative min-h-screen overflow-hidden pt-28"
-      animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-      transition={{ duration: 35, ease: "easeInOut", repeat: Infinity }}
-      style={{ 
-        backgroundImage: "linear-gradient(135deg, rgb(var(--surface-secondary)) 0%, rgb(var(--background)) 48%, rgb(var(--surface)) 100%)",
-        backgroundSize: "400% 400%"
-      }}
-    >
-      <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.35)_0%,transparent_60%)] blur-3xl" />
-      <div 
-        className="absolute inset-0 pointer-events-none opacity-[0.03]" 
-        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }} 
-      />
+    <section className="p-3 md:p-5">
+      <div className="paper light-section relative flex min-h-[calc(100svh-1.5rem)] flex-col md:min-h-[calc(100svh-2.5rem)]">
+        <div className="notch notch-tl h-14 w-[190px] md:h-[72px] md:w-[230px]" />
+        <div className="notch notch-tr h-14 w-14 md:h-[72px] md:w-[76px] 2xl:w-[300px]" />
 
-      <HeroBackground />
+        <div className="grid flex-1 items-center gap-4 px-5 pb-24 pt-28 md:px-10 md:pt-32 xl:grid-cols-[1.05fr_1fr] xl:px-14 xl:pb-14">
+          <div className="relative z-10">
+            <motion.h1
+              className="display-xl"
+              initial="hidden"
+              animate="shown"
+              transition={{ staggerChildren: 0.1 }}
+            >
+              <span className="sr-only">Virtual Valley: We build. You dominate.</span>
+              {[
+                "We build.",
+                <><LayersIcon /> You</>,
+                "dominate.",
+              ].map((content, index) => (
+                <span key={index} aria-hidden="true" className="-mb-[0.16em] block overflow-hidden pb-[0.16em]">
+                  <motion.span variants={line} className="block">{content}</motion.span>
+                </span>
+              ))}
+            </motion.h1>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-        className="section-shell relative flex min-h-[calc(100vh-7rem)] flex-col items-center justify-center py-16 text-center"
-      >
-
-
-
-        <motion.div
-          variants={titleContainerVariants}
-          initial="hidden"
-          animate="visible"
-          className="flex flex-col items-center gap-4 xl:flex-row xl:gap-5"
-        >
-          <motion.span
-            variants={titleWordVariants}
-            className="group cursor-default font-display text-5xl font-extrabold tracking-[-0.06em] text-heading transition-all duration-300 md:text-7xl xl:text-[8rem]"
-          >
-            <span className="inline-block transition-all duration-300 group-hover:text-accent-cyan">
-              VIRTUAL
-            </span>
-          </motion.span>
-
-          <motion.div variants={titleWordVariants} className="relative shrink-0 flex items-center justify-center">
-            <img 
-              src="/logo.png" 
-              alt="Virtual Valley Logo" 
-              className="object-contain"
-              style={{ 
-                width: "clamp(70px, 9vw, 120px)",
-                height: "clamp(70px, 9vw, 120px)",
-                filter: "drop-shadow(1.5px 1.5px 0 rgb(var(--accent-cyan))) drop-shadow(-1.5px -1.5px 0 rgb(var(--accent-cyan)))"
-              }}
-            />
-          </motion.div>
-
-          <motion.span
-            variants={titleWordVariants}
-            className="font-display text-5xl font-extrabold tracking-[-0.06em] text-heading md:text-7xl xl:text-[8rem]"
-          >
-            VALLEY
-          </motion.span>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
-          className="mt-5 font-display text-sm font-bold uppercase tracking-[0.55em] text-muted md:text-base"
-        >
-          we build you dominate
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ 
-            opacity: 1, 
-            y: 0,
-          }}
-          transition={{ 
-            opacity: { duration: 0.7, delay: 0.35 },
-            y: { duration: 0.7, delay: 0.35, ease: "easeOut" },
-          }}
-          className="mt-10 flex w-full max-w-2xl flex-col items-center gap-4 rounded-[2rem] border border-border bg-background/80 px-5 py-4 text-center shadow-[0_12px_30px_rgb(var(--primary)_/_0.08)] backdrop-blur-xl sm:flex-row sm:justify-between sm:text-left"
-        >
-          <div>
-            <div className="flex items-center justify-center gap-2 text-base font-bold text-heading sm:justify-start">
-              <CheckCircle2 size={18} className="text-accent-cyan" />
-              <span>Trusted by 100+ businesses</span>
+            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 md:mt-10">
+              <ArrowLink href="#services">View services</ArrowLink>
+              <ArrowLink href="#testimonials">Read client reviews</ArrowLink>
             </div>
-            <p className="mt-1 text-sm text-muted">Complete digital presence, built around growth.</p>
+            <div className="mt-4 max-w-md border-t border-shell pt-4">
+              <p className="text-base leading-relaxed text-text">
+                Virtual Valley helps startups, local businesses, and growing brands launch a stronger digital presence, with premium design standards and growth-focused strategy.
+              </p>
+              <p className="mt-3 text-base text-heading">Trusted by 100+ businesses</p>
+            </div>
           </div>
-          <a href="#testimonials" className="inline-flex items-center justify-center rounded-full border border-accent-cyan px-4 py-2 text-sm font-semibold text-accent-cyan hover:bg-accent-cyan hover:text-primary-foreground">
-            Read client reviews
-          </a>
-        </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="mx-auto mt-8 max-w-3xl text-base leading-8 text-muted md:text-lg"
-        >
-          Virtual Valley helps startups, local businesses, and growing brands launch a stronger digital presence with enterprise-grade execution, premium design standards, and growth-focused strategy.
-        </motion.p>
+          <div className="relative mx-auto aspect-[10/9] w-full max-w-[720px]">
+            <HeroSheets moving={moving} />
+            <Image
+              src="/logo.png"
+              alt=""
+              width={420}
+              height={420}
+              priority
+              className="logo-float absolute left-[33%] top-[2%] w-[38%] drop-shadow-[0_24px_24px_rgba(28,28,29,0.28)]"
+              style={{ animationPlayState: moving ? "running" : "paused" }}
+            />
+          </div>
+        </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-10 flex flex-col gap-4 sm:flex-row"
-        >
-          <a href="#services" className="btn-primary shadow-[0_0_24px_rgba(8,31,92,0.25)]">
-            View Services
-            <ArrowRight size={16} />
-          </a>
-        </motion.div>
-
-
-
-      </motion.div>
-    </motion.section>
+        <div className="notch notch-br flex h-16 items-center gap-3 pl-5 pr-3 text-sm text-white md:h-[72px] md:pl-7 md:pr-5">
+          <span id="motion-label">Motion</span>
+          <div role="group" aria-labelledby="motion-label" className="flex gap-1">
+            {[true, false].map((value) => (
+              <button
+                key={String(value)}
+                type="button"
+                aria-pressed={moving === value}
+                onClick={() => setMoving(value)}
+                className={`h-11 min-w-12 rounded-full border px-3 ${
+                  moving === value ? "border-white bg-white text-shell" : "border-white/40 text-white hover:border-white"
+                }`}
+              >
+                {value ? "On" : "Off"}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

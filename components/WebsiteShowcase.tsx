@@ -67,7 +67,7 @@ export default function WebsiteShowcase() {
 
         {/* Tablet Mockup (Middle/Left) */}
         <motion.div 
-          className="absolute left-[5%] top-16 z-20 hidden h-[172.8px] w-[115.2px] overflow-hidden rounded-xl border border-accent-cyan/30 bg-background shadow-[0_20px_40px_rgb(var(--primary)_/_0.1)] transition-transform duration-700 ease-out group-hover:-translate-x-4 group-hover:-rotate-2 md:block"
+          className="absolute left-[5%] top-16 z-20 hidden h-[172.8px] w-[115.2px] overflow-hidden rounded-xl border border-accent/30 bg-background shadow-[0_20px_40px_rgb(var(--primary)_/_0.1)] transition-transform duration-700 ease-out group-hover:-translate-x-4 group-hover:-rotate-2 md:block"
           initial={{ x: 20, opacity: 0 }}
           whileInView={{ x: 0, opacity: 1 }}
           viewport={{ once: true }}
@@ -172,7 +172,7 @@ export default function WebsiteShowcase() {
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
         >
-          <Lock size={12} className="text-accent-cyan" />
+          <Lock size={12} className="text-accent" />
         </motion.div>
 
       </div>
@@ -227,7 +227,7 @@ export default function WebsiteShowcase() {
               <div key={i} className="w-full">
                 <div className="flex justify-between mb-0.5">
                   <span className="text-[5.8px] text-[#475569] font-medium">{stat.label}</span>
-                  <span className="text-[5.8px] font-bold text-accent-cyan">{stat.val}</span>
+                  <span className="text-[5.8px] font-bold text-accent">{stat.val}</span>
                 </div>
                 <div className="w-full h-1 bg-[#EEF1F5] rounded-full overflow-hidden">
                   <motion.div 

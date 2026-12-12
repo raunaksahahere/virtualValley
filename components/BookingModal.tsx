@@ -245,29 +245,15 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
+      <div className="light-section fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 overflow-hidden">
         {/* Animated Background Overlay */}
         <motion.div 
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="absolute inset-0 bg-background/70 backdrop-blur-xl"
-        >
-          {/* Subtle moving gradient mesh */}
-          <div className="absolute inset-0 opacity-40">
-            <div className="absolute top-[10%] left-[10%] w-[50vw] h-[50vw] rounded-full bg-primary/20 mix-blend-screen filter blur-[86.4px] animate-pulse" style={{ animationDuration: '8s' }} />
-            <div className="absolute bottom-[10%] right-[10%] h-[40vw] w-[40vw] animate-pulse rounded-full bg-accent-cyan/10 mix-blend-screen blur-[72px]" style={{ animationDuration: '10s', animationDelay: '2s' }} />
-          </div>
-          {/* Animated particle field (simplified with CSS pattern) */}
-          <div className="absolute inset-0 opacity-[0.25]" 
-               style={{ 
-                 backgroundImage: 'radial-gradient(circle at center, rgba(51, 78, 172,0.3) 1px, transparent 1px)',
-                 backgroundSize: '48px 48px',
-                 animation: 'moveParticles 40s linear infinite'
-               }} 
-          />
-        </motion.div>
+          className="absolute inset-0 bg-shell/80"
+        />
         
         {/* Modal Container */}
         <motion.div 
@@ -275,16 +261,16 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 40 }}
           transition={{ type: "spring", stiffness: 300, damping: 30 }}
-          className="relative w-full max-w-4xl glass-card-premium rounded-[2rem] overflow-hidden flex flex-col max-h-[95vh] shadow-2xl border border-border bg-background/40"
+          className="relative w-full max-w-4xl glass-card-premium rounded-[2rem] overflow-hidden flex flex-col max-h-[95vh] border border-border !bg-background"
         >
-          <div className="border-b border-border px-8 py-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-muted sm:px-12">
-            Service <span className="px-1 text-accent-cyan">→</span> Details <span className="px-1 text-accent-cyan">→</span> Time
+          <div className="border-b border-border px-8 py-3 text-center text-sm font-semibold text-muted sm:px-12">
+            Service <span className="px-1 text-accent">→</span> Details <span className="px-1 text-accent">→</span> Time
           </div>
           {/* Close Button */}
           <button 
             onClick={onClose}
             aria-label="Close modal"
-            className="absolute top-6 right-6 z-50 p-2.5 text-muted hover:text-foreground hover:bg-surface-secondary rounded-full transition-colors backdrop-blur-md border border-transparent hover:border-border"
+            className="absolute right-3 top-0.5 z-50 rounded-full p-2 text-muted transition-colors hover:text-foreground"
           >
             <X className="w-6 h-6" />
           </button>
@@ -301,7 +287,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                   className="space-y-10"
                 >
                   <div className="text-center max-w-2xl mx-auto space-y-4">
-                    <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground tracking-tight">
+                    <h2 className="text-3xl md:text-5xl font-display font-normal text-foreground tracking-tight">
                       Choose Your Strategy Session
                     </h2>
                     <p className="text-muted text-lg">
@@ -319,18 +305,18 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: i * 0.1 }}
                           onClick={() => handleServiceSelect(s.title)}
-                          className="group relative overflow-hidden rounded-3xl border border-border bg-white/[0.03] p-6 text-left transition-all duration-300 hover:-translate-y-2 hover:border-accent-cyan/40 hover:bg-surface-secondary hover:shadow-[0_15px_40px_rgb(var(--accent-cyan)_/_0.12)]"
+                          className="group relative overflow-hidden rounded-3xl border border-border bg-surface p-6 text-left transition-all duration-300 hover:border-accent/40 hover:bg-surface-secondary"
                         >
-                          <div className="absolute inset-0 bg-gradient-to-br from-[#334EAC]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                          <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                           <div className="relative z-10 flex flex-col h-full">
-                            <div className="w-14 h-14 rounded-2xl bg-background/40 border border-border flex items-center justify-center mb-5 group-hover:scale-110 group-hover:border-[#334EAC]/40 group-hover:bg-[#334EAC]/5 transition-all duration-500 shadow-lg">
-                              <Icon className="w-7 h-7 text-accent-cyan" />
+                            <div className="w-14 h-14 rounded-2xl bg-background border border-border flex items-center justify-center mb-5 group-hover:scale-110 group-hover:border-accent/40 group-hover:bg-accent/5 transition-all duration-500">
+                              <Icon className="w-7 h-7 text-accent" />
                             </div>
-                            <h3 className="text-xl font-bold text-foreground mb-2">{s.title}</h3>
+                            <h3 className="text-xl font-normal text-foreground mb-2">{s.title}</h3>
                             <p className="text-sm text-muted mb-4 flex-grow leading-relaxed">{s.description}</p>
                             <div className="flex items-center justify-between mt-auto pt-5 border-t border-border">
-                              <span className="text-xs font-medium text-muted flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> {s.duration}</span>
-                              <span className="text-accent-cyan text-sm font-bold flex items-center group-hover:translate-x-1 transition-transform">Continue <ChevronRight className="w-4 h-4 ml-0.5" /></span>
+                              <span className="text-sm font-medium text-muted flex items-center gap-1.5"><Clock className="w-3.5 h-3.5"/> {s.duration}</span>
+                              <span className="text-accent text-sm font-normal flex items-center group-hover:translate-x-1 transition-transform">Continue <ChevronRight className="w-4 h-4 ml-0.5" /></span>
                             </div>
                           </div>
                         </motion.button>
@@ -350,20 +336,20 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                   className="max-w-xl mx-auto py-10"
                 >
                   <div className="mb-12">
-                    <div className="flex flex-col mb-6 bg-white/[0.03] border border-border p-4 rounded-2xl">
-                      <span className="text-[7.2px] font-bold text-muted uppercase tracking-widest mb-1">Selected Service</span>
+                    <div className="flex flex-col mb-6 bg-surface border border-border p-4 rounded-2xl">
+                      <span className="text-sm font-normal text-muted mb-1">Selected Service</span>
                       <div className="flex items-center justify-between">
-                        <span className="text-base font-bold text-foreground">{service}</span>
-                        <button onClick={() => setStep(1)} className="text-sm text-accent-cyan hover:text-white transition-colors underline">Change</button>
+                        <span className="text-base font-normal text-foreground">{service}</span>
+                        <button onClick={() => setStep(1)} className="text-sm text-accent hover:text-heading transition-colors underline">Change</button>
                       </div>
                     </div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-bold text-accent-cyan uppercase tracking-[0.2em]">Step 2 of 3</span>
+                      <span className="text-sm font-normal text-accent">Step 2 of 3</span>
                     </div>
                     {/* Animated Progress Bar */}
-                    <div className="h-1.5 w-full bg-surface-secondary rounded-full overflow-hidden shadow-inner">
+                    <div className="h-1.5 w-full bg-surface-secondary rounded-full overflow-hidden">
                       <motion.div 
-                        className="h-full bg-gradient-to-r from-[#081F5C] to-[#334EAC] rounded-full"
+                        className="h-full bg-primary rounded-full"
                         initial={{ width: `${((wizardStep - 1) / 4) * 100}%` }}
                         animate={{ width: `${(wizardStep / 4) * 100}%` }}
                         transition={{ duration: 0.5, ease: "easeInOut" }}
@@ -374,16 +360,16 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                   <AnimatePresence mode="wait">
                     {wizardStep === 1 && (
                       <motion.div key="w1" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-6">
-                        <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground tracking-tight">What should we call you?</h2>
+                        <h2 className="text-3xl md:text-5xl font-display font-normal text-foreground tracking-tight">What should we call you?</h2>
                         <div className="relative mt-8">
-                          <User className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted/50" />
+                          <User className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted" />
                           <input 
                             autoFocus
                             type="text" 
                             value={clientName}
                             onChange={(e) => setClientName(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleWizardNext()}
-                            className="w-full bg-white/[0.03] border border-border rounded-[1.5rem] py-6 pl-16 pr-6 text-2xl text-foreground outline-none focus:border-accent-cyan focus:bg-white/[0.05] transition-all placeholder:text-foreground/20 shadow-inner"
+                            className="w-full bg-surface border border-border rounded-[1.5rem] py-6 pl-16 pr-6 text-2xl text-foreground outline-none focus:border-accent focus:bg-white transition-all placeholder:text-muted"
                             placeholder="e.g. John Doe"
                           />
                         </div>
@@ -392,16 +378,16 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
 
                     {wizardStep === 2 && (
                       <motion.div key="w2" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-6">
-                        <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground tracking-tight">Where are you located?</h2>
+                        <h2 className="text-3xl md:text-5xl font-display font-normal text-foreground tracking-tight">Where are you located?</h2>
                         <div className="relative mt-8">
-                          <MapPin className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted/50" />
+                          <MapPin className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted" />
                           <input 
                             autoFocus
                             type="text" 
                             value={clientLocation}
                             onChange={(e) => setClientLocation(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleWizardNext()}
-                            className="w-full bg-white/[0.03] border border-border rounded-[1.5rem] py-6 pl-16 pr-6 text-2xl text-foreground outline-none focus:border-accent-cyan focus:bg-white/[0.05] transition-all placeholder:text-foreground/20 shadow-inner"
+                            className="w-full bg-surface border border-border rounded-[1.5rem] py-6 pl-16 pr-6 text-2xl text-foreground outline-none focus:border-accent focus:bg-white transition-all placeholder:text-muted"
                             placeholder="City, Country"
                           />
                         </div>
@@ -410,27 +396,27 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
 
                     {wizardStep === 3 && (
                       <motion.div key="w3" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-6">
-                        <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground tracking-tight">How can we reach you?</h2>
+                        <h2 className="text-3xl md:text-5xl font-display font-normal text-foreground tracking-tight">How can we reach you?</h2>
                         <div className="space-y-5 mt-8">
                           <div className="relative">
-                            <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted/50" />
+                            <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted" />
                             <input 
                               autoFocus
                               type="email" 
                               value={clientEmail}
                               onChange={(e) => setClientEmail(e.target.value)}
-                              className="w-full bg-white/[0.03] border border-border rounded-[1.5rem] py-5 pl-16 pr-6 text-xl text-foreground outline-none focus:border-accent-cyan focus:bg-white/[0.05] transition-all placeholder:text-foreground/20 shadow-inner"
+                              className="w-full bg-surface border border-border rounded-[1.5rem] py-5 pl-16 pr-6 text-xl text-foreground outline-none focus:border-accent focus:bg-white transition-all placeholder:text-muted"
                               placeholder="Email Address"
                             />
                           </div>
                           <div className="relative">
-                            <Phone className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted/50" />
+                            <Phone className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted" />
                             <input 
                               type="tel" 
                               value={clientPhone}
                               onChange={(e) => setClientPhone(e.target.value)}
                               onKeyDown={(e) => e.key === 'Enter' && handleWizardNext()}
-                              className="w-full bg-white/[0.03] border border-border rounded-[1.5rem] py-5 pl-16 pr-6 text-xl text-foreground outline-none focus:border-accent-cyan focus:bg-white/[0.05] transition-all placeholder:text-foreground/20 shadow-inner"
+                              className="w-full bg-surface border border-border rounded-[1.5rem] py-5 pl-16 pr-6 text-xl text-foreground outline-none focus:border-accent focus:bg-white transition-all placeholder:text-muted"
                               placeholder="Phone Number"
                             />
                           </div>
@@ -440,17 +426,17 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
 
                     {wizardStep === 4 && (
                       <motion.div key="w4" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-6">
-                        <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground tracking-tight">Have a referral ID?</h2>
+                        <h2 className="text-3xl md:text-5xl font-display font-normal text-foreground tracking-tight">Have a referral ID?</h2>
                         <p className="text-muted text-lg mt-2">Optional. Enter your Sales Representative ID if you were referred.</p>
                         <div className="relative mt-8">
-                          <Briefcase className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted/50" />
+                          <Briefcase className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-muted" />
                           <input 
                             autoFocus
                             type="text" 
                             value={salesGuyId}
                             onChange={(e) => setSalesGuyId(e.target.value)}
                             onKeyDown={(e) => e.key === 'Enter' && handleWizardNext()}
-                            className="w-full bg-white/[0.03] border border-border rounded-[1.5rem] py-6 pl-16 pr-6 text-2xl text-foreground outline-none focus:border-accent-cyan focus:bg-white/[0.05] transition-all placeholder:text-foreground/20 shadow-inner"
+                            className="w-full bg-surface border border-border rounded-[1.5rem] py-6 pl-16 pr-6 text-2xl text-foreground outline-none focus:border-accent focus:bg-white transition-all placeholder:text-muted"
                             placeholder="Enter ID or press Enter to skip"
                           />
                         </div>
@@ -459,7 +445,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                   </AnimatePresence>
 
                   {error && (
-                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-400 mt-6 text-sm bg-red-950/40 p-4 rounded-xl border border-red-500/30">
+                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-red-800 mt-6 text-sm bg-red-50 p-4 rounded-xl border border-red-300">
                       {error}
                     </motion.p>
                   )}
@@ -474,7 +460,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                     <button 
                       onClick={handleWizardNext}
                       disabled={loading}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-accent-cyan bg-primary px-10 py-5 text-lg font-bold text-primary-foreground shadow-[0_10px_30px_rgb(var(--accent-cyan)_/_0.25)] transition-all hover:-translate-y-1 hover:bg-accent-cyan hover:shadow-[0_15px_40px_rgb(var(--accent-cyan)_/_0.4)] disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-primary px-10 py-5 text-lg font-normal text-primary-foreground transition-all hover:bg-lime hover:text-lime-ink hover:border-lime disabled:opacity-50"
                     >
                       {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : (
                         <>{wizardStep === 4 ? "Select Date & Time" : "Continue"} <ArrowRight className="w-6 h-6" /></>
@@ -495,17 +481,17 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                 >
                   <div className="mb-10">
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-xs font-bold text-accent-cyan uppercase tracking-[0.2em]">Final Step</span>
+                      <span className="text-sm font-normal text-accent">Final Step</span>
                       <button onClick={() => setStep(2)} className="text-sm text-muted hover:text-foreground transition-colors">Edit Details</button>
                     </div>
-                    <h2 className="text-3xl md:text-5xl font-display font-bold text-foreground mb-4 tracking-tight">Schedule Your Call</h2>
+                    <h2 className="text-3xl md:text-5xl font-display font-normal text-foreground mb-4 tracking-tight">Schedule Your Call</h2>
                     <p className="text-muted text-lg">Select a date and time for your strategy session.</p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-8">
                     {/* Custom Calendar */}
-                    <div className="bg-white/[0.02] border border-border rounded-[2rem] p-8 shadow-inner">
-                      <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3"><CalendarIcon className="w-6 h-6 text-accent-cyan"/> Select Date</h3>
+                    <div className="bg-surface border border-border rounded-[2rem] p-8">
+                      <h3 className="text-xl font-normal text-foreground mb-6 flex items-center gap-3"><CalendarIcon className="w-6 h-6 text-accent"/> Select Date</h3>
                       <div className="grid grid-cols-4 sm:grid-cols-5 gap-3 max-h-[252px] overflow-y-auto custom-scrollbar pr-2 pb-2">
                         {calendarDays.map((day) => {
                           const isSelected = scheduleDate === day.fullDate;
@@ -521,13 +507,13 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                               }}
                               className={`flex flex-col items-center justify-center py-4 px-2 rounded-2xl border transition-all duration-300 ${
                                 isSelected 
-                                  ? "scale-105 border-accent-cyan bg-primary text-primary-foreground shadow-[0_10px_25px_rgb(var(--accent-cyan)_/_0.3)]" 
+                                  ? "scale-105 border-accent bg-primary text-primary-foreground" 
                                   : "bg-surface-secondary border-border text-foreground hover:bg-surface-secondary hover:border-border/30"
                               }`}
                             >
-                              <span className={`text-xs uppercase font-bold tracking-widest ${isSelected ? 'text-primary-foreground/70' : 'text-muted'}`}>{day.dayName}</span>
-                              <span className={`text-2xl font-black my-1.5 ${isSelected ? 'text-primary-foreground' : 'text-foreground'}`}>{day.dayNumber}</span>
-                              <span className={`text-xs font-semibold ${isSelected ? 'text-primary-foreground/70' : 'text-muted'}`}>{day.month}</span>
+                              <span className={`text-sm font-normal ${isSelected ? 'text-primary-foreground/70' : 'text-muted'}`}>{day.dayName}</span>
+                              <span className={`text-2xl font-normal my-1.5 ${isSelected ? 'text-primary-foreground' : 'text-foreground'}`}>{day.dayNumber}</span>
+                              <span className={`text-sm font-semibold ${isSelected ? 'text-primary-foreground/70' : 'text-muted'}`}>{day.month}</span>
                             </motion.button>
                           );
                         })}
@@ -535,21 +521,21 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                     </div>
 
                     {/* Time Slots */}
-                    <div className="bg-white/[0.02] border border-border rounded-[2rem] p-8 flex flex-col shadow-inner">
-                      <h3 className="text-xl font-bold text-foreground mb-6 flex items-center gap-3"><Clock className="w-6 h-6 text-accent-cyan"/> Available Time</h3>
+                    <div className="bg-surface border border-border rounded-[2rem] p-8 flex flex-col">
+                      <h3 className="text-xl font-normal text-foreground mb-6 flex items-center gap-3"><Clock className="w-6 h-6 text-accent"/> Available Time</h3>
                       
                       {!scheduleDate ? (
-                        <div className="flex-1 flex flex-col items-center justify-center text-muted text-center p-8 bg-white/[0.02] rounded-[1.5rem] border border-border border-dashed">
+                        <div className="flex-1 flex flex-col items-center justify-center text-muted text-center p-8 bg-surface rounded-[1.5rem] border border-border border-dashed">
                           <CalendarIcon className="w-12 h-12 mb-4 opacity-20" />
                           <p className="text-lg">Select a date to view available times.</p>
                         </div>
                       ) : loading ? (
-                        <div className="flex-1 flex flex-col items-center justify-center text-muted text-center p-8 bg-white/[0.02] rounded-[1.5rem] border border-border border-dashed">
-                          <Loader2 className="w-10 h-10 mb-4 animate-spin text-accent-cyan" />
+                        <div className="flex-1 flex flex-col items-center justify-center text-muted text-center p-8 bg-surface rounded-[1.5rem] border border-border border-dashed">
+                          <Loader2 className="w-10 h-10 mb-4 animate-spin text-accent" />
                           <p className="text-lg">Checking Cal.com availability…</p>
                         </div>
                       ) : availableSlots.length === 0 ? (
-                        <div className="flex-1 flex flex-col items-center justify-center text-muted text-center p-8 bg-white/[0.02] rounded-[1.5rem] border border-border border-dashed">
+                        <div className="flex-1 flex flex-col items-center justify-center text-muted text-center p-8 bg-surface rounded-[1.5rem] border border-border border-dashed">
                           <Clock className="w-12 h-12 mb-4 opacity-20" />
                           <p className="text-lg">No times are available for this date.</p>
                         </div>
@@ -563,8 +549,8 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                                 onClick={() => setMeetingTime(slot)}
                                 className={`p-4 rounded-2xl border text-lg flex items-center justify-center transition-all duration-300 ${
                                   isSelected 
-                                    ? "bg-[#334EAC]/20 text-accent-cyan border-[#334EAC] font-bold shadow-[inset_0_0_20px_rgba(51, 78, 172,0.2)]" 
-                                    : "bg-surface-secondary border-border text-foreground hover:bg-surface-secondary hover:border-accent-cyan/40"
+                                    ? "border-lime bg-lime text-lime-ink" 
+                                    : "bg-surface-secondary border-border text-foreground hover:bg-surface-secondary hover:border-accent/40"
                                 }`}
                               >
                                 {formatSlotTime(slot)}
@@ -575,7 +561,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                       )}
                       
                       {error && (
-                        <p className="text-red-400 mt-6 text-sm bg-red-950/40 p-4 rounded-xl border border-red-500/30">
+                        <p className="text-red-800 mt-6 text-sm bg-red-50 p-4 rounded-xl border border-red-300">
                           {error}
                         </p>
                       )}
@@ -583,7 +569,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                       <button 
                         onClick={handleBook} 
                         disabled={loading || !scheduleDate || !meetingTime}
-                        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent-cyan bg-primary px-6 py-5 text-lg font-bold text-primary-foreground shadow-[0_10px_30px_rgb(var(--accent-cyan)_/_0.25)] transition-all hover:-translate-y-1 hover:bg-accent-cyan hover:shadow-[0_15px_40px_rgb(var(--accent-cyan)_/_0.4)] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:shadow-none"
+                        className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 py-5 text-lg font-normal text-primary-foreground transition-all hover:bg-lime hover:text-lime-ink hover:border-lime disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:translate-y-0 disabled:hover:shadow-none"
                       >
                         {loading ? <Loader2 className="w-6 h-6 animate-spin" /> : "Confirm Strategy Session"}
                       </button>
@@ -606,7 +592,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                        initial={{ scale: 0 }}
                        animate={{ scale: [0, 1.5, 1], opacity: [0, 1, 0] }}
                        transition={{ duration: 1.5 }}
-                       className="w-[288px] h-[288px] bg-[#334EAC]/20 rounded-full blur-[72px]"
+                       className="w-[288px] h-[288px] bg-accent/20 rounded-full blur-[72px]"
                      />
                   </div>
 
@@ -614,30 +600,30 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                     initial={{ scale: 0 }} 
                     animate={{ scale: 1 }} 
                     transition={{ type: "spring", delay: 0.2, stiffness: 200 }}
-                    className="mx-auto mb-10 flex h-28 w-28 items-center justify-center rounded-full border-4 border-primary bg-gradient-to-br from-accent-cyan to-primary shadow-[0_0_60px_rgb(var(--accent-cyan)_/_0.5)]"
+                    className="mx-auto mb-10 flex h-28 w-28 items-center justify-center rounded-full bg-lime"
                   >
-                    <CheckCircle className="w-14 h-14 text-primary-foreground" />
+                    <CheckCircle className="w-14 h-14 text-lime-ink" />
                   </motion.div>
                   
-                  <h2 className="text-4xl md:text-5xl font-display font-bold text-foreground mb-6 tracking-tight">Session Confirmed</h2>
+                  <h2 className="text-4xl md:text-5xl font-display font-normal text-foreground mb-6 tracking-tight">Session Confirmed</h2>
                   <p className="text-xl text-muted mb-12">
                     {brochureEmailSent
                       ? "You’re officially booked. Your brochure and calendar invite are on their way to your inbox."
                       : "You’re officially booked. We couldn’t deliver the brochure by email, so you can download it below."}
                   </p>
 
-                  <div className="bg-white/[0.03] backdrop-blur-xl border border-border rounded-[2rem] p-8 text-left space-y-6 mb-10 shadow-inner">
+                  <div className="bg-surface backdrop-blur-xl border border-border rounded-[2rem] p-8 text-left space-y-6 mb-10">
                     <div className="flex justify-between items-center pb-6 border-b border-border">
                       <span className="text-muted text-lg">Strategic Focus</span>
-                      <span className="font-bold text-accent-cyan text-xl text-right">{service}</span>
+                      <span className="font-normal text-accent text-xl text-right">{service}</span>
                     </div>
                     <div className="flex justify-between items-center pb-6 border-b border-border">
                       <span className="text-muted text-lg">Date & Time</span>
-                      <span className="font-bold text-foreground text-xl text-right">{new Date(`${scheduleDate}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric'})}<br/>{formatSlotTime(meetingTime)}</span>
+                      <span className="font-normal text-foreground text-xl text-right">{new Date(`${scheduleDate}T12:00:00`).toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric'})}<br/>{formatSlotTime(meetingTime)}</span>
                     </div>
                     <div className="flex justify-between items-center">
                       <span className="text-muted text-lg">Attendees</span>
-                      <span className="font-bold text-foreground text-xl text-right">{clientName} & Virtual Valley</span>
+                      <span className="font-normal text-foreground text-xl text-right">{clientName} & Virtual Valley</span>
                     </div>
                   </div>
 
@@ -646,7 +632,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                       href="https://meet.google.com/qhx-nuog-fwj" 
                       target="_blank" 
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-accent-cyan bg-primary px-6 py-5 text-base font-bold text-primary-foreground shadow-[0_10px_25px_rgb(var(--accent-cyan)_/_0.25)] transition-all hover:-translate-y-1 hover:bg-accent-cyan hover:shadow-[0_15px_35px_rgb(var(--accent-cyan)_/_0.35)]"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-primary bg-primary px-6 py-5 text-base font-normal text-primary-foreground transition-all hover:bg-lime hover:text-lime-ink hover:border-lime"
                     >
                       Join Meeting Link
                     </a>
@@ -654,7 +640,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                       href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=Strategy+Session+with+Virtual+Valley&details=Service:+${encodeURIComponent(service)}%0A%0AMeet+Link:+https://meet.google.com/qhx-nuog-fwj&dates=${scheduleDate.replace(/-/g, "")}T100000Z/${scheduleDate.replace(/-/g, "")}T110000Z`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-secondary px-6 py-5 text-base font-bold text-foreground hover:border-border/40 hover:bg-surface-secondary transition-all hover:-translate-y-1"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface-secondary px-6 py-5 text-base font-normal text-foreground hover:border-border/40 hover:bg-surface-secondary transition-all"
                     >
                       <CalendarHeart className="w-5 h-5" /> Add to Calendar
                     </a>
@@ -664,7 +650,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                     <a
                       href="/Brochure.pdf"
                       download
-                      className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-accent-cyan/50 px-6 py-4 text-base font-bold text-accent-cyan transition-colors hover:bg-accent-cyan hover:text-primary"
+                      className="mt-5 inline-flex items-center justify-center gap-2 rounded-full border border-accent/50 px-6 py-4 text-base font-normal text-accent transition-colors hover:bg-lime hover:text-lime-ink hover:border-lime hover:text-primary"
                     >
                       <Download className="h-5 w-5" /> Download Brochure
                     </a>
@@ -672,7 +658,7 @@ export default function BookingModal({ isOpen, onClose, selectedService: initial
                   
                   <button 
                     onClick={onClose}
-                    className="mt-10 text-muted hover:text-foreground underline underline-offset-8 decoration-white/20 transition-all text-lg"
+                    className="mt-10 text-muted hover:text-foreground underline underline-offset-8 decoration-border transition-all text-lg"
                   >
                     Return to Homepage
                   </button>
