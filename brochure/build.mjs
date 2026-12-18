@@ -1,4 +1,4 @@
-// Builds public/Brochure.pdf (rupees) and public/Brochure-USD.pdf. Run with `npm run brochure`.
+// Builds public/Brochure.pdf (rupees), Brochure-USD.pdf and Brochure-UK.pdf (pounds). Run with `npm run brochure`.
 // Needs Node 22.18+ (imports TypeScript directly), Google Chrome, and a network
 // connection for the Host Grotesk font. Set CHROME to use another Chrome binary.
 import { execFileSync } from "node:child_process";
@@ -16,6 +16,14 @@ const outputDir = path.resolve(process.argv[2] ?? path.join(here, "../public"));
 const asset = (file) => pathToFileURL(path.join(here, file)).href;
 const esc = (text) => text.replace(/&/g, "&amp;");
 const each = (items, render) => items.map(render).join("");
+
+// UK prices are worked out from the dollar prices: about £0.75 per $1, rounded to the nearest £5.
+const POUNDS_PER_DOLLAR = 0.75;
+const priceIn = (price, currency) => {
+  if (currency !== "GBP") return price[currency];
+  const dollars = Number(price.USD.replace(/[^0-9.]/g, ""));
+  return dollars ? `£${Math.max(5, Math.round((dollars * POUNDS_PER_DOLLAR) / 5) * 5).toLocaleString("en-GB")}` : price.USD;
+};
 
 // Google serves static TrueType files to non-browser clients. Chrome embeds those
 // as real fonts, whereas the variable font ends up as rougher Type 3 glyphs.
@@ -225,13 +233,13 @@ ${page("Website plans", `
   <p class="lede">Website subscription plans. Start with what your business needs today, and upgrade as you grow.</p>
   <div class="plans">${each(WEBSITE_PLANS, (plan) => `<article class="plan ${plan.isPopular ? "dark" : ""}">
     <header><h3>${plan.title}</h3>${plan.isPopular ? `<span class="badge">Most popular</span>` : ""}</header>
-    <p>${plan.audience}</p><p class="price"><b>${plan.price[currency]}</b> <span>/month</span></p>
+    <p>${plan.audience}</p><p class="price"><b>${priceIn(plan.price, currency)}</b> <span>/month</span></p>
     <ul>${each(plan.features, (f) => `<li>${tick}<span>${esc(f)}</span></li>`)}</ul></article>`)}</div>
   <p class="push">Need something else? See individual services on the next page, or ask for a custom quote.</p>`)}
 
 ${page("Service pricing", `
   <h2>Services and starting prices</h2>
-  <div class="prices">${each(SERVICE_PRICES, ({ group, items }) => `<div class="group" style="display:grid"><h4 style="padding-top:2mm">${group}</h4><dl>${each(items, (i) => `<div><dt>${esc(i.name)}</dt><dd>${i.price[currency]}${i.unit ? `<span class="unit">${i.unit}</span>` : ""}</dd></div>`)}</dl></div>`)}</div>
+  <div class="prices">${each(SERVICE_PRICES, ({ group, items }) => `<div class="group" style="display:grid"><h4 style="padding-top:2mm">${group}</h4><dl>${each(items, (i) => `<div><dt>${esc(i.name)}</dt><dd>${priceIn(i.price, currency)}${i.unit ? `<span class="unit">${i.unit}</span>` : ""}</dd></div>`)}</dl></div>`)}</div>
   <ul class="pills">${each(PRICING_PROMISES, (p) => `<li>${p}</li>`)}</ul>
   <p class="push" style="max-width:125mm">All prices are starting prices. Final pricing depends on project scope, features, integrations and business requirements.</p>`)}
 
@@ -271,7 +279,9 @@ document.fonts.ready.then(() => {
 
 const work = mkdtempSync(path.join(tmpdir(), "brochure-"));
 try {
-  for (const [currency, file] of [["INR", "Brochure.pdf"], ["USD", "Brochure-USD.pdf"]]) {
+  const targets = [["INR", "Brochure.pdf"], ["USD", "Brochure-USD.pdf"], ["GBP", "Brochure-UK.pdf"]];
+  // ONLY=GBP npm run brochure builds just one file
+  for (const [currency, file] of targets.filter(([currency]) => !process.env.ONLY || process.env.ONLY === currency)) {
     const source = path.join(work, `${currency}.html`);
     const output = path.join(outputDir, file);
     writeFileSync(source, render(currency));
