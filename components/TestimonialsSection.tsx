@@ -20,7 +20,7 @@ const PAGE_SIZE = 6;
 const stats = [
   { label: "Verified Reviews", value: 100, suffix: "+" },
   { label: "Average Rating", value: 4.9, suffix: "/5", decimals: 1 },
-  { label: "Services", value: 5, suffix: "" },
+  { label: "Services", value: 7, suffix: "+" },
   { label: "Recommend Us", value: 98, suffix: "%" },
 ];
 

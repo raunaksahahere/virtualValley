@@ -7,60 +7,60 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/order", "/verify/"],
+        disallow: ["/api/", "/order"],
       },
       // OpenAI / ChatGPT
       {
         userAgent: "GPTBot",
         allow: "/",
-        disallow: ["/api/", "/order", "/verify/"],
+        disallow: ["/api/", "/order"],
       },
       // OpenAI ChatGPT browsing
       {
         userAgent: "ChatGPT-User",
         allow: "/",
-        disallow: ["/api/", "/verify/"],
+        disallow: ["/api/"],
       },
       // Anthropic / Claude
       {
         userAgent: "ClaudeBot",
         allow: "/",
-        disallow: ["/api/", "/verify/"],
+        disallow: ["/api/"],
       },
       {
         userAgent: "anthropic-ai",
         allow: "/",
-        disallow: ["/api/", "/verify/"],
+        disallow: ["/api/"],
       },
       // Perplexity
       {
         userAgent: "PerplexityBot",
         allow: "/",
-        disallow: ["/api/", "/verify/"],
+        disallow: ["/api/"],
       },
       // Google Gemini / Bard
       {
         userAgent: "Google-Extended",
         allow: "/",
-        disallow: ["/api/", "/verify/"],
+        disallow: ["/api/"],
       },
       // Microsoft Copilot / Bing AI
       {
         userAgent: "Bingbot",
         allow: "/",
-        disallow: ["/api/", "/verify/"],
+        disallow: ["/api/"],
       },
       // Common Crawl (used by many AI training datasets)
       {
         userAgent: "CCBot",
         allow: "/",
-        disallow: ["/api/", "/verify/"],
+        disallow: ["/api/"],
       },
       // Cohere AI
       {
         userAgent: "cohere-ai",
         allow: "/",
-        disallow: ["/api/", "/verify/"],
+        disallow: ["/api/"],
       },
     ],
     sitemap: "https://thevirtualvalley.com/sitemap.xml",

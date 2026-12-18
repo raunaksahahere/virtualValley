@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 import { ChevronRight } from "lucide-react";
-import { useState } from "react";
-import BookingModal from "./BookingModal";
+// BOOK A CALL: import { useState } from "react";
+// BOOK A CALL: import BookingModal from "./BookingModal";
 import { AppArt, BrandingArt, PresenceArt, WebsiteArt } from "./ServiceArt";
 import ArrowLink from "./ui/ArrowLink";
 import NotchedCard from "./ui/NotchedCard";
@@ -70,7 +70,7 @@ function ServiceCard({ service, index, onClick }: { service: (typeof SERVICES)[n
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-shell hoverable:bg-lime-ink hoverable:text-lime">
               <ChevronRight size={16} />
             </span>
-            Book a strategy call
+            Send an enquiry
           </span>
         </span>
       </NotchedCard>
@@ -79,15 +79,16 @@ function ServiceCard({ service, index, onClick }: { service: (typeof SERVICES)[n
 }
 
 export default function Services() {
-  const [selectedService, setSelectedService] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  // BOOK A CALL:
+  // const [selectedService, setSelectedService] = useState("");
+  // const [isModalOpen, setIsModalOpen] = useState(false);
 
   return (
     <section id="services" className="scroll-mt-16 py-24 md:py-32">
       <div className="section-shell">
         <SectionHeader title="Choose your service">
           <p>
-            Every solution is designed to solve a real business problem. Explore our services and schedule a strategy session with our experts.
+            Every solution is designed to solve a real business problem. Explore our services and send us an enquiry to get started.
           </p>
           <ArrowLink href="/Brochure.pdf" download>Download our brochure to see prices</ArrowLink>
         </SectionHeader>
@@ -98,16 +99,14 @@ export default function Services() {
               key={service.title}
               service={service}
               index={index}
-              onClick={() => {
-                setSelectedService(service.title);
-                setIsModalOpen(true);
-              }}
+              // BOOK A CALL: onClick={() => { setSelectedService(service.title); setIsModalOpen(true); }}
+              onClick={() => document.getElementById("contact")?.scrollIntoView()}
             />
           ))}
         </ul>
       </div>
 
-      <BookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} selectedService={selectedService} />
+      {/* BOOK A CALL: <BookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} selectedService={selectedService} /> */}
     </section>
   );
 }

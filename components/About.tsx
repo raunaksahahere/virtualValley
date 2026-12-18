@@ -7,7 +7,7 @@ import SectionHeader from "./ui/SectionHeader";
 
 const stats = [
   { label: "Clients Served", value: 100, suffix: "+" },
-  { label: "Projects Completed", value: 50, suffix: "+" },
+  { label: "Projects Completed", value: 100, suffix: "+" },
   { label: "Average Satisfaction", value: 100, suffix: "%" },
   { label: "Years Experience", value: 3, suffix: "+" },
 ];

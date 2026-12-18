@@ -1,7 +1,36 @@
 import { NextResponse } from "next/server";
 
-import { supabase } from "@/lib/supabase";
+import { hasEmailConfig, renderEmailShell, renderRows } from "@/lib/email";
+import { resend } from "@/lib/resend";
 import { isValidEmail, isValidPhone, isWithinLength, sanitizeFormData } from "@/lib/sanitize";
+
+type Enquiry = Record<
+  "name" | "email" | "phone" | "businessName" | "businessType" | "selectedPlan" | "message" | "sellerId",
+  string
+>;
+
+async function emailEnquiry(enquiry: Enquiry) {
+  const title = `New enquiry: ${enquiry.selectedPlan} from ${enquiry.name}`;
+  const { error } = await resend.emails.send({
+    from: process.env.RESEND_FROM_EMAIL!,
+    to: process.env.ADMIN_EMAIL!,
+    replyTo: enquiry.email,
+    subject: title,
+    html: renderEmailShell(
+      title,
+      renderRows([
+        { label: "Plan", value: enquiry.selectedPlan },
+        { label: "Name", value: enquiry.name },
+        { label: "Phone", value: enquiry.phone },
+        { label: "Email", value: enquiry.email },
+        { label: "Business", value: `${enquiry.businessName} (${enquiry.businessType})` },
+        { label: "Seller / referral ID", value: enquiry.sellerId || "Not provided" },
+        { label: "Message", value: enquiry.message },
+      ]),
+    ),
+  });
+  if (error) throw new Error(error.message);
+}
 
 export async function POST(req: Request) {
   let body: Record<string, unknown>;
@@ -42,29 +71,19 @@ export async function POST(req: Request) {
     sellerId: typeof sellerId === "string" ? sellerId : "",
   });
 
+  if (!hasEmailConfig()) {
+    return NextResponse.json({ success: false, error: "Email service is not configured." }, { status: 503 });
+  }
+
   try {
-    const { data, error } = await supabase.from("website_enquiries").insert([
-      {
-        name: clean.name,
-        email: clean.email,
-        phone: clean.phone,
-        business_name: clean.businessName,
-        business_type: clean.businessType,
-        selected_plan: clean.selectedPlan,
-        message: clean.message,
-        sales_executive: clean.sellerId || null,
-        status: "New",
-      },
-    ]);
-
-    if (error) {
-      console.error("Supabase insert error:", error);
-      return NextResponse.json({ success: false, error: "Database error" }, { status: 500 });
-    }
-
-    return NextResponse.json({ success: true, data }, { status: 200 });
+    await emailEnquiry(clean);
+    return NextResponse.json({ success: true });
   } catch (error) {
-    console.error("API error:", error);
-    return NextResponse.json({ success: false, error: "Internal server error" }, { status: 500 });
+    // Email is the only record of an enquiry, so the customer must know to try again
+    console.error("Enquiry email failed:", error);
+    return NextResponse.json(
+      { success: false, error: "We could not send your request. Please try again, or write to contact@thevirtualvalley.com." },
+      { status: 502 },
+    );
   }
 }

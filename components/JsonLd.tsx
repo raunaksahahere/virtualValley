@@ -5,7 +5,7 @@ export function LocalBusinessJsonLd() {
     name: "Virtual Valley",
     url: "https://thevirtualvalley.com",
     logo: "https://thevirtualvalley.com/logo.png",
-    image: "https://thevirtualvalley.com/og-image.png",
+    image: "https://thevirtualvalley.com/opengraph-image",
     description:
       "Premium digital agency in Kolkata offering website development, social media management, and digital marketing across India.",
     email: "contact@thevirtualvalley.com",
@@ -35,9 +35,8 @@ export function LocalBusinessJsonLd() {
       closes: "22:00",
     },
     sameAs: [
-      "https://instagram.com/virtualvalley",
-      "https://facebook.com/virtualvalley",
-      "https://youtube.com/@virtualvalley",
+      "https://www.instagram.com/thevirtualvalley/",
+      "https://www.facebook.com/profile.php?id=61589295369603",
     ],
     areaServed: {
       "@type": "Country",
@@ -114,7 +113,7 @@ export function FAQJsonLd() {
         name: "How much does website development cost in India?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Virtual Valley's website development packages range from ₹10,000 for a basic 1–3 page site to ₹90,000+ for enterprise-grade solutions with advanced features.",
+          text: "Virtual Valley's websites start from ₹10,000 for a business or portfolio site, ₹18,000 for a corporate site and ₹25,000 for an e-commerce site. Website subscription plans start from ₹2,499 per month. Custom web applications are quoted individually.",
         },
       },
       {
@@ -172,6 +171,34 @@ export function FAQJsonLd() {
     <script
       type="application/ld+json"
       dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+    />
+  );
+}
+
+export function BlogPostingJsonLd({
+  post,
+}: {
+  post: { slug: string; title: string; excerpt: string; date: string; updated: string };
+}) {
+  const url = `https://thevirtualvalley.com/blog/${post.slug}`;
+  const organization = { "@type": "Organization", name: "Virtual Valley", url: "https://thevirtualvalley.com" };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.updated,
+    image: "https://thevirtualvalley.com/opengraph-image",
+    mainEntityOfPage: url,
+    author: organization,
+    publisher: { ...organization, logo: { "@type": "ImageObject", url: "https://thevirtualvalley.com/logo.png" } },
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
     />
   );
 }

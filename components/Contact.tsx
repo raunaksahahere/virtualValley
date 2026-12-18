@@ -2,10 +2,17 @@
 
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
+import { useCurrency } from "./CurrencyProvider";
+
+const BUDGETS = {
+  INR: ["Less than ₹25k", "₹25k - ₹50k", "₹50k - ₹1L", "More than ₹1L"],
+  USD: ["Less than $300", "$300 - $600", "$600 - $1,200", "More than $1,200"],
+};
 
 const features = ["Strategy Call", "Fast Response", "Google Meet", "Premium Support"];
 
 export default function Contact() {
+  const { currency } = useCurrency();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -96,10 +103,9 @@ export default function Contact() {
             Estimated budget
             <select name="budget" value={form.budget} onChange={handleChange} className="field">
               <option value="">Select a range</option>
-              <option value="<25k">Less than ₹25k</option>
-              <option value="25k-50k">₹25k - ₹50k</option>
-              <option value="50k-1L">₹50k - ₹1L</option>
-              <option value=">1L">More than ₹1L</option>
+              {BUDGETS[currency].map((budget) => (
+                <option key={budget} value={budget}>{budget}</option>
+              ))}
             </select>
           </label>
           <label className="grid gap-2 text-base text-heading md:col-span-2">

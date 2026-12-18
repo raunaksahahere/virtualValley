@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import BookingModal from "./BookingModal";
+// BOOK A CALL: import BookingModal from "./BookingModal";
 
 const navItems = [
   { label: "About", href: "#about", section: "about" },
@@ -24,7 +24,7 @@ export default function Navbar() {
   const isHome = pathname === "/";
   // At the top of the home page the bar dissolves into the hero's cut-out corners
   const isDocked = isHome && !isScrolled && !isOpen;
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  // BOOK A CALL: const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -104,16 +104,16 @@ export default function Navbar() {
               <Download size={15} />
               Brochure
             </a>
-            <button
-              type="button"
-              onClick={() => setIsBookingModalOpen(true)}
+            {/* BOOK A CALL: make this a <button type="button" onClick={() => setIsBookingModalOpen(true)}> labelled "Book a Call" */}
+            <a
+              href={resolveHref("#contact")}
               className="inline-flex h-11 items-center gap-2.5 whitespace-nowrap rounded-full border border-white/80 pl-2 pr-4 text-sm text-white hover:border-lime hover:bg-lime hover:text-lime-ink"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-shell">
                 <ChevronRight size={16} />
               </span>
-              Book a Call
-            </button>
+              Get a Quote
+            </a>
           </div>
 
           <button
@@ -147,6 +147,7 @@ export default function Navbar() {
                 </a>
               ))}
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
+                {/* BOOK A CALL:
                 <button
                   type="button"
                   className="btn-primary"
@@ -157,6 +158,10 @@ export default function Navbar() {
                 >
                   Book a Call
                 </button>
+                */}
+                <a href={resolveHref("#contact")} className="btn-primary" onClick={() => setIsOpen(false)}>
+                  Get a Quote
+                </a>
                 <a href="/Brochure.pdf" download className="btn-secondary" onClick={() => setIsOpen(false)}>
                   <Download size={16} />
                   Brochure
@@ -166,11 +171,13 @@ export default function Navbar() {
           ) : null}
         </AnimatePresence>
       </div>
+      {/* BOOK A CALL:
       <BookingModal
         isOpen={isBookingModalOpen}
         onClose={() => setIsBookingModalOpen(false)}
         selectedService=""
       />
+      */}
     </div>
   );
 }

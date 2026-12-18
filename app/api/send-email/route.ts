@@ -100,12 +100,15 @@ export async function POST(request: NextRequest) {
       ]),
     );
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: process.env.RESEND_FROM_EMAIL!,
       to: process.env.ADMIN_EMAIL!,
+      replyTo: clean.email,
       subject: `New Contact Message from ${clean.name}`,
       html,
     });
+    // Resend returns errors instead of throwing them
+    if (error) throw new Error(error.message);
 
     return NextResponse.json(
       { message: "Message sent successfully.", success: true },

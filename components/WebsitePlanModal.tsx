@@ -15,6 +15,8 @@ import {
   FileText
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { CUSTOM_QUOTE, WEBSITE_PLANS } from "@/data/pricing";
+import { useCurrency } from "./CurrencyProvider";
 
 interface WebsitePlanModalProps {
   isOpen: boolean;
@@ -23,6 +25,7 @@ interface WebsitePlanModalProps {
 }
 
 export default function WebsitePlanModal({ isOpen, onClose, selectedPlan: initialPlan }: WebsitePlanModalProps) {
+  const { currency } = useCurrency();
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -34,7 +37,7 @@ export default function WebsitePlanModal({ isOpen, onClose, selectedPlan: initia
     email: "",
     businessName: "",
     businessType: "",
-    selectedPlan: initialPlan || "Monthly Plan",
+    selectedPlan: initialPlan || "Growth Plan",
     message: "",
     sellerId: ""
   });
@@ -43,7 +46,7 @@ export default function WebsitePlanModal({ isOpen, onClose, selectedPlan: initia
     if (isOpen) {
       setError("");
       setSuccess(false);
-      setForm(prev => ({ ...prev, selectedPlan: initialPlan || "Monthly Plan", sellerId: "" }));
+      setForm(prev => ({ ...prev, selectedPlan: initialPlan || "Growth Plan", sellerId: "" }));
     }
   }, [isOpen, initialPlan]);
 
@@ -88,7 +91,8 @@ export default function WebsitePlanModal({ isOpen, onClose, selectedPlan: initia
       const res = await fetch("/api/website-enquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        // Record which currency the customer was quoted in
+        body: JSON.stringify({ ...form, selectedPlan: `${form.selectedPlan} (${currency})` }),
       });
       
       const data = await res.json();
@@ -234,9 +238,10 @@ export default function WebsitePlanModal({ isOpen, onClose, selectedPlan: initia
                         className="w-full bg-surface border border-border rounded-xl py-4 pl-12 pr-4 text-foreground outline-none focus:border-accent focus:bg-white transition-all appearance-none"
                         required
                       >
-                        <option value="Custom">Custom Plan (No fixed price — tailored quote)</option>
-                        <option value="Monthly Plan">Monthly Plan (₹2,000 setup + ₹500/mo for 11 months)</option>
-                        <option value="One-Time Plan">One-Time Plan (₹4,000 — Pre-built website)</option>
+                        {WEBSITE_PLANS.map((plan) => (
+                          <option key={plan.id} value={plan.name}>{plan.name} ({plan.price[currency]}/month)</option>
+                        ))}
+                        <option value={CUSTOM_QUOTE}>Custom quote for another service</option>
                       </select>
                     </div>
 

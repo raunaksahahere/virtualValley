@@ -58,7 +58,7 @@ export const metadata: Metadata = {
       "Transform your business with Virtual Valley - premium website development and social media management across India.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/opengraph-image",
         width: 1200,
         height: 630,
         alt: "Virtual Valley Digital Agency",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
     title: "Virtual Valley - Premium Digital Agency in India",
     description:
       "Transform your business with Virtual Valley - premium website development and social media management.",
-    images: ["/og-image.png"],
+    images: ["/opengraph-image"],
   },
   alternates: {
     canonical: siteUrl,

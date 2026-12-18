@@ -7,22 +7,17 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "brochure": "node --no-warnings brochure/build.mjs"
   },
   "dependencies": {
-    "@calcom/embed-react": "^1.5.3",
-    "@napi-rs/canvas": "^1.0.0",
     "@radix-ui/react-avatar": "^1.2.0",
-    "@supabase/supabase-js": "^2.106.1",
     "@vercel/speed-insights": "^2.0.0",
     "clsx": "^2.1.1",
-    "date-fns": "^4.4.0",
     "framer-motion": "^11.3.19",
     "gsap": "^3.15.0",
     "lucide-react": "^0.400.0",
     "next": "^16.3.5",
-    "pdf-lib": "^1.17.1",
-    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-countup": "^6.5.3",
     "react-dom": "^18.3.1",
@@ -31,7 +26,6 @@
   },
   "devDependencies": {
     "@types/node": "20.19.43",
-    "@types/qrcode": "^1.5.6",
     "@types/react": "18.3.31",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",

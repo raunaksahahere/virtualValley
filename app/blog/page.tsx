@@ -6,9 +6,9 @@ import Navbar from "@/components/Navbar";
 import blogPosts from "@/data/blog-posts.json";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Blog: Websites, Pricing and Social Media Advice",
   description:
-    "Insights from Virtual Valley on websites, branding, pricing, and social media growth for Indian businesses.",
+    "Practical guides from Virtual Valley on website costs, building a business website, choosing an agency and planning social media in India.",
   alternates: {
     canonical: "https://thevirtualvalley.com/blog",
   },

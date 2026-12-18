@@ -33,13 +33,37 @@ const ContentSecurityPolicy = `
   .trim();
 
 const nextConfig: NextConfig = {
-  serverExternalPackages: ["@napi-rs/canvas"],
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
   },
   compress: true,
   poweredByHeader: false,
+  redirects: async () => [
+    {
+      source: "/blog/why-every-indian-business-needs-a-website-in-2025",
+      destination: "/blog/why-your-business-needs-a-website",
+      permanent: true,
+    },
+    {
+      source: "/blog/website-development-cost-india-2025",
+      destination: "/blog/website-development-cost-india",
+      permanent: true,
+    },
+  ],
+  // Visitors outside India get the brochure with dollar prices, unless they asked for rupees
+  rewrites: async () => ({
+    beforeFiles: [
+      {
+        source: "/Brochure.pdf",
+        has: [{ type: "header", key: "x-vercel-ip-country", value: "(?!IN$).+" }],
+        missing: [{ type: "query", key: "currency", value: "INR" }],
+        destination: "/Brochure-USD.pdf",
+      },
+    ],
+    afterFiles: [],
+    fallback: [],
+  }),
   headers: async () => [
     {
       source: "/(.*)",

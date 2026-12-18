@@ -1,120 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, ChevronDown, Minus } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { CUSTOM_QUOTE, PLAN_COMPARISON, PRICING_PROMISES, SERVICE_PRICES, WEBSITE_PLANS } from "@/data/pricing";
+import { useCurrency } from "./CurrencyProvider";
 import ArrowLink from "./ui/ArrowLink";
 import WebsitePlanModal from "./WebsitePlanModal";
 
-const PRICING_PLANS = [
-  {
-    id: "Custom",
-    name: "Custom",
-    price: "Custom",
-    period: "(Tailored scope)",
-    label: "Bespoke design & architecture built to your needs",
-    features: [
-      "No Fixed Price — Tailored to Your Project",
-      "100% Bespoke UI/UX Design from Scratch",
-      "Tailored Architecture & Unlimited Page Scope",
-      "Custom Features & Advanced Integrations",
-      "Custom Backend, CMS & Database Setup",
-      "Third-Party APIs & Payment Gateways",
-      "Performance & Enterprise-Grade SEO",
-      "Dedicated 1-on-1 Consultation",
-      "Direct Developer & Engineering Support",
-      "Complete Source Code Ownership",
-    ]
-  },
-  {
-    id: "Monthly",
-    name: "Monthly Plan",
-    price: "₹2,000",
-    period: "setup + ₹500/mo (11 mos)",
-    label: "₹2,000 setup fee & ₹500/month for next 11 months",
-    isPopular: true,
-    features: [
-      "Low Upfront ₹2,000 Setup Fee",
-      "₹500/Month for the Next 11 Months",
-      "Custom Built Experience with Ongoing Support",
-      "Free Cloud Hosting & Domain Setup",
-      "Mobile Responsive & Lightning-Fast Loading",
-      "SSL Certificate & Security Monitoring",
-      "Continuous Monthly Maintenance & Updates",
-      "WhatsApp & Lead Contact Form Integration",
-      "On-Page SEO Optimization",
-      "Full Website Code Ownership After 12 Months",
-    ]
-  },
-  {
-    id: "OneTime",
-    name: "One-Time Plan",
-    price: "₹4,000",
-    period: "one-time fee",
-    label: "Pre-built website with minor changes (not custom)",
-    features: [
-      "Fixed ₹4,000 One-Time Fee (No Monthly Costs)",
-      "High-Converting Pre-Built Website Template",
-      "Minor Customizations (Logo, Colors, Content)",
-      "Not Custom Coded from Scratch",
-      "Fast Delivery (Launch Ready in 3–5 Days)",
-      "100% Mobile & Tablet Responsive",
-      "Interactive WhatsApp & Contact Forms",
-      "Clean Code & Core SEO Setup",
-      "Zero Recurring Commitments",
-      "Ready-to-Use Online Presence",
-    ]
-  }
-];
-
-const COMPARISON_FEATURES = [
-  { name: "Website Structure", custom: "100% Bespoke", monthly: "Custom Built", oneTime: "Pre-Built Template" },
-  { name: "Pricing Structure", custom: "Custom Quote", monthly: "₹2,000 + ₹500/mo", oneTime: "₹4,000 One-Time" },
-  { name: "Customization Level", custom: "Unlimited Custom", monthly: "High Customization", oneTime: "Minor Changes (Logo, Text, Colors)" },
-  { name: "Custom Code from Scratch", custom: true, monthly: true, oneTime: false },
-  { name: "Mobile Responsive", custom: true, monthly: true, oneTime: true },
-  { name: "SSL & Security", custom: true, monthly: true, oneTime: true },
-  { name: "Domain & Hosting", custom: "Included / Custom", monthly: "Included (12 mos)", oneTime: "Setup Support" },
-  { name: "Monthly Maintenance", custom: "Tailored Scope", monthly: "Included Monthly", oneTime: "Not Included" },
-  { name: "Delivery Time", custom: "2–4 Weeks", monthly: "7–14 Days", oneTime: "3–5 Days" },
-  { name: "Full Ownership", custom: "Immediate", monthly: "After 12 Months", oneTime: "Immediate" },
-  { name: "Ongoing Support", custom: "Dedicated Manager", monthly: "11 Months Included", oneTime: "Launch Handover" },
-];
-
-const WHY_CHOOSE_US = [
-  {
-    title: "Flexible Pricing Models",
-    description: "Choose between custom quote, an affordable monthly plan, or a pre-built one-time fee."
-  },
-  {
-    title: "Fast Turnaround",
-    description: "Launch pre-built websites in 3–5 days, or custom websites in 1–3 weeks."
-  },
-  {
-    title: "Hosting & Setup",
-    description: "Reliable cloud infrastructure and domain configuration handled for you."
-  },
-  {
-    title: "Security & SSL Included",
-    description: "SSL certificate, uptime monitoring, and robust security protocols."
-  },
-  {
-    title: "SEO-Ready Architecture",
-    description: "Clean code structure optimized for Google rankings from day one."
-  },
-  {
-    title: "Dedicated Support",
-    description: "Direct technical support and guidance throughout your project."
-  }
-];
-
-const WEBSITE_TIMELINE = [
-  "Consultation & Scope",
-  "Design & Selection",
-  "Development / Setup",
-  "Review & Minor Revisions",
-  "Domain & Go-Live",
-  "Ongoing Support & Care"
+const PROJECT_STEPS = [
+  "Discovery call",
+  "Planning and strategy",
+  "Design and prototyping",
+  "Development and build",
+  "Testing and quality assurance",
+  "Launch and deployment",
+  "Support and optimization",
 ];
 
 const MAINTENANCE_TIMELINE = [
@@ -129,45 +30,31 @@ const MAINTENANCE_TIMELINE = [
 
 const FAQS = [
   {
-    question: "How does the Monthly Plan work?",
-    answer: "You pay an initial ₹2,000 setup fee to begin design and launch, followed by ₹500 per month for the next 11 months. This plan includes cloud hosting, security monitoring, and regular monthly maintenance."
+    question: "Which website plan is right for me?",
+    answer: "Starter suits local businesses that need up to 6 pages and city-level SEO. Growth suits growing businesses that need up to 10 pages, booking forms or a small online store. Scale suits established brands that need up to 15 pages, a larger store with a payment gateway, and a dedicated account manager."
   },
   {
-    question: "What is included in the One-Time Plan (₹4,000)?",
-    answer: "The One-Time Plan gives you a pre-built website customized with minor changes (your logo, company colors, business content, images, and contact details). It is not custom coded from scratch, making it ideal for businesses wanting an immediate, professional presence with zero monthly fees."
+    question: "Can I move to a bigger plan later?",
+    answer: "Yes. Start with what your business needs today and upgrade as you grow."
   },
   {
-    question: "When should I choose the Custom Plan?",
-    answer: "The Custom Plan is ideal when you need a 100% bespoke design created from scratch, complex backend features, tailored third-party integrations, or unique design requirements that pre-built templates cannot cover."
+    question: "Are the service prices final?",
+    answer: "They are starting prices. Final pricing depends on project scope, features, integrations and business requirements. You receive a detailed, no-obligation quote."
   },
   {
-    question: "Do I own the website on the Monthly Plan?",
-    answer: "Yes! After 12 months (the ₹2,000 setup fee and 11 monthly payments of ₹500), you receive full ownership of the website files and design."
+    question: "How much maintenance is included?",
+    answer: "Starter includes one maintenance per month and Growth includes two. Scale includes weekly maintenance along with monthly SEO reports."
   },
   {
-    question: "How fast do you deliver?",
-    answer: "Pre-built websites on the One-Time Plan launch within 3–5 days. Monthly Plan websites typically launch in 7–14 days. Custom projects take 2–4 weeks depending on scope."
+    question: "What if my project does not fit a plan?",
+    answer: "Ask for a custom quote. Custom web applications are always quoted individually, and every other service has its starting price listed above."
   },
 ];
 
-const PLAN_CTA: Record<string, string> = {
-  Custom: "Request Custom Quote",
-  Monthly: "Choose Monthly Plan",
-  OneTime: "Get Pre-Built Website",
-};
-
-function ComparisonValue({ value }: { value: string | boolean }) {
-  if (typeof value === "string") return <>{value}</>;
-  return value ? (
-    <><Check size={18} aria-hidden="true" /><span className="sr-only">Included</span></>
-  ) : (
-    <><Minus size={18} aria-hidden="true" /><span className="sr-only">Not included</span></>
-  );
-}
-
 export default function WebsitePlans() {
+  const { currency, chooseCurrency } = useCurrency();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState("Monthly Plan");
+  const [selectedPlan, setSelectedPlan] = useState("Growth Plan");
 
   const handleOpenModal = (plan: string) => {
     setSelectedPlan(plan);
@@ -181,14 +68,31 @@ export default function WebsitePlans() {
           <h2 className="display-lg">Build once.<br />Grow forever.</h2>
           <div className="max-w-xl">
             <p className="text-base leading-relaxed md:text-lg">
-              Choose the right plan for your business: a bespoke custom build, an affordable monthly subscription with ongoing care, or an instant-launch pre-built website.
+              Website subscription plans for every stage. Start with what your business needs today, and upgrade as you grow.
             </p>
-            <ArrowLink href="#compare-plans" className="mt-4">Compare plans</ArrowLink>
+            <div className="mt-4 flex flex-wrap gap-x-8">
+              <ArrowLink href="#service-pricing">See all service prices</ArrowLink>
+              <ArrowLink href={currency === "USD" ? "/Brochure-USD.pdf" : "/Brochure.pdf?currency=INR"} download>Download brochure</ArrowLink>
+            </div>
           </div>
         </div>
 
-        <div id="pricing-cards" className="mt-14 grid gap-6 xl:grid-cols-3">
-          {PRICING_PLANS.map((plan, index) => (
+        <div role="group" aria-label="Currency" className="mt-12 flex gap-1">
+          {([["INR", "₹ INR"], ["USD", "$ USD"]] as const).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={currency === value}
+              onClick={() => chooseCurrency(value)}
+              className={`h-11 rounded-full border border-shell px-5 text-base ${currency === value ? "bg-shell text-white" : "text-heading hover:bg-lime"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+
+        <div id="pricing-cards" className="mt-6 grid gap-6 xl:grid-cols-3">
+          {WEBSITE_PLANS.map((plan, index) => (
             <motion.div
               key={plan.id}
               initial={{ opacity: 0, y: 50 }}
@@ -198,12 +102,14 @@ export default function WebsitePlans() {
               className={`flex flex-col rounded-[20px] border p-6 md:p-8 ${plan.isPopular ? "dark-section border-shell" : "border-shell/70"}`}
             >
               <div className="flex min-h-8 items-center justify-between gap-3">
-                <h3 className="text-xl tracking-tight">{plan.name}</h3>
+                <h3 className="text-2xl tracking-tight">{plan.title}</h3>
                 {plan.isPopular ? <span className="rounded-full bg-lime px-3 py-1 text-sm text-lime-ink">Most popular</span> : null}
               </div>
-              <p className="mt-8 text-5xl tracking-tight text-heading md:text-6xl">{plan.price}</p>
-              <p className="mt-2 text-base text-muted">{plan.period}</p>
-              <p className="mt-4 text-base text-heading">{plan.label}</p>
+              <p className="mt-1 text-base text-muted">{plan.audience}</p>
+              <p className="mt-8 flex flex-wrap items-baseline gap-x-2 text-heading">
+                <span className="text-5xl tabular-nums tracking-tight 2xl:text-6xl">{plan.price[currency]}</span>
+                <span className="text-base text-muted">/month</span>
+              </p>
 
               <ul className="mb-10 mt-8">
                 {plan.features.map((feature) => (
@@ -215,31 +121,31 @@ export default function WebsitePlans() {
               </ul>
 
               <button type="button" onClick={() => handleOpenModal(plan.name)} className={`mt-auto w-full ${plan.isPopular ? "btn-primary" : "btn-secondary"}`}>
-                {PLAN_CTA[plan.id]}
+                Choose {plan.title}
               </button>
             </motion.div>
           ))}
         </div>
 
         <div id="compare-plans" className="mt-24 scroll-mt-28">
-          <h3 className="display-md">Compare features</h3>
+          <h3 className="display-md">Compare plans</h3>
           <div className="relative mt-8 overflow-x-auto" tabIndex={0} role="region" aria-label="Plan comparison">
-            <table className="w-full min-w-[720px] text-left text-base">
+            <table className="w-full min-w-[640px] text-left text-base">
               <thead>
                 <tr className="border-b border-shell text-heading">
-                  <th scope="col" className="w-1/4 py-4 pr-4 font-normal">Feature</th>
-                  {PRICING_PLANS.map((plan) => (
-                    <th key={plan.id} scope="col" className="w-1/4 px-4 py-4 font-normal">{plan.name}</th>
+                  <th scope="col" className="w-1/4 py-4 pr-4 font-normal"><span className="sr-only">Feature</span></th>
+                  {WEBSITE_PLANS.map((plan) => (
+                    <th key={plan.id} scope="col" className="w-1/4 px-4 py-4 font-normal">{plan.title}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {COMPARISON_FEATURES.map((feature) => (
-                  <tr key={feature.name} className="border-b border-border">
-                    <th scope="row" className="py-4 pr-4 font-normal text-heading">{feature.name}</th>
-                    {[feature.custom, feature.monthly, feature.oneTime].map((value, index) => (
-                      <td key={index} className={`px-4 py-4 ${index === 1 ? "bg-white/70 text-heading" : ""}`}>
-                        <ComparisonValue value={value} />
+                {PLAN_COMPARISON.map((row) => (
+                  <tr key={row.name} className="border-b border-border">
+                    <th scope="row" className="py-4 pr-4 font-normal text-heading">{row.name}</th>
+                    {row.values.map((value, index) => (
+                      <td key={WEBSITE_PLANS[index].id} className={`px-4 py-4 ${WEBSITE_PLANS[index].isPopular ? "bg-white/70 text-heading" : ""}`}>
+                        {value}
                       </td>
                     ))}
                   </tr>
@@ -249,21 +155,48 @@ export default function WebsitePlans() {
           </div>
         </div>
 
-        <div className="mt-24">
-          <h3 className="display-md max-w-2xl">Why choose our monthly website plans?</h3>
-          <ul className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-3">
-            {WHY_CHOOSE_US.map((item) => (
-              <li key={item.title} className="border-t border-shell pt-4">
-                <h4 className="text-xl tracking-tight">{item.title}</h4>
-                <p className="mt-2 max-w-sm text-base leading-relaxed">{item.description}</p>
-              </li>
+        <div id="service-pricing" className="mt-24 scroll-mt-28">
+          <div className="grid gap-6 xl:grid-cols-2 xl:items-end">
+            <h3 className="display-lg">Service pricing</h3>
+            <p className="max-w-xl text-base leading-relaxed md:text-lg">
+              All prices are starting prices. Final pricing depends on project scope, features, integrations and business requirements.
+            </p>
+          </div>
+
+          <div className="mt-12 border-b border-shell">
+            {SERVICE_PRICES.map((group) => (
+              <div key={group.group} className="grid gap-x-8 gap-y-3 border-t border-shell py-6 xl:grid-cols-[1fr_2fr]">
+                <h4 className="text-2xl tracking-tight">{group.group}</h4>
+                <dl>
+                  {group.items.map((item) => (
+                    <div key={item.name} className="flex items-baseline justify-between gap-6 border-b border-border py-3 text-base last:border-b-0 last:pb-0 md:text-lg xl:first:pt-0.5">
+                      <dt>{item.name}</dt>
+                      <dd className="shrink-0 text-right tabular-nums text-heading">
+                        {item.price[currency]}
+                        {item.unit ? <span className="text-base text-muted">{item.unit}</span> : null}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
             ))}
-          </ul>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-8 xl:flex-row xl:items-center xl:justify-between">
+            <ul className="flex flex-wrap gap-2 text-base text-heading">
+              {PRICING_PROMISES.map((promise) => (
+                <li key={promise} className="rounded-full border border-shell px-4 py-2">{promise}</li>
+              ))}
+            </ul>
+            <button type="button" onClick={() => handleOpenModal(CUSTOM_QUOTE)} className="btn-primary shrink-0 self-start xl:self-auto">
+              Request a quote
+            </button>
+          </div>
         </div>
 
         <div className="mt-24 grid gap-14 xl:grid-cols-2 xl:gap-20">
           {[
-            { title: "Website creation process", steps: WEBSITE_TIMELINE },
+            { title: "How your project runs", steps: PROJECT_STEPS },
             { title: "Monthly maintenance cycle", steps: MAINTENANCE_TIMELINE },
           ].map((timeline) => (
             <div key={timeline.title}>
@@ -303,11 +236,11 @@ export default function WebsitePlans() {
             Stop worrying about website maintenance, security, and updates. We handle everything so you can focus on growth.
           </p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <button type="button" onClick={() => handleOpenModal("Monthly Plan")} className="btn-primary hover:!border-shell hover:!bg-white">
-              Choose Monthly Plan
+            <button type="button" onClick={() => handleOpenModal("Growth Plan")} className="btn-primary hover:!border-shell hover:!bg-white">
+              Choose Growth
             </button>
-            <button type="button" onClick={() => handleOpenModal("Custom")} className="btn-secondary hover:!border-shell hover:!bg-white">
-              Discuss Custom Project
+            <button type="button" onClick={() => handleOpenModal(CUSTOM_QUOTE)} className="btn-secondary hover:!border-shell hover:!bg-white">
+              Discuss a custom project
             </button>
           </div>
         </div>
